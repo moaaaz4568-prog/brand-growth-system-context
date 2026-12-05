@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>تحليل موقع ARONAH | Brand Growth</title>
+<meta property="og:title" content="تحليل موقع ARONAH | Brand Growth">
+<meta property="og:description" content="تحليل مخصص لموقع byaronah.com: التقييم، الملاحظات، النصوص المقترحة، وخطة الإعلانات.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c0b0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0b0d'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='%23d4ad6a' text-anchor='middle'%3EBG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a private dossier. Dark "evening" ground, metallic-gold accent taken from the GOLDEN collection; one centered column, cards only where a finding needs its own frame. */
+:root{
+  color-scheme: dark;
+  --bg:#0c0b0d; --surface:#141216; --surface-2:#1b181d; --line:#2a252c; --line-2:#3a333c;
+  --fg:#f3eee6; --fg-2:#b3aaa0; --fg-3:#7a7168;
+  --gold:#d4ad6a; --gold-2:#f0cf93; --gold-dim:rgba(212,173,106,.10); --gold-line:rgba(212,173,106,.30);
+  --crit:#e8675c; --crit-dim:rgba(232,103,92,.10); --crit-line:rgba(232,103,92,.32);
+  --high:#e59a4f; --high-dim:rgba(229,154,79,.10); --high-line:rgba(229,154,79,.32);
+  --med:#d9c05a; --med-dim:rgba(217,192,90,.10); --med-line:rgba(217,192,90,.30);
+  --good:#5fc49a; --good-dim:rgba(95,196,154,.10); --good-line:rgba(95,196,154,.30);
+  --f-display:'Alexandria','IBM Plex Sans Arabic',Tahoma,sans-serif;
+  --f-body:'IBM Plex Sans Arabic',Tahoma,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --r:14px; --r-lg:20px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15.5px;line-height:1.85;direction:rtl}
+a{color:var(--gold-2)}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+.en{direction:ltr;unicode-bidi:isolate;font-family:var(--f-body)}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+
+/* header */
+.hero{border-bottom:1px solid var(--line);background:radial-gradient(900px 420px at 85% -10%,rgba(212,173,106,.16),transparent 60%),var(--bg);padding-block:56px 44px}
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--gold);border:1px solid var(--gold-line);background:var(--gold-dim);border-radius:999px;padding:5px 14px}
+.hero h1{font-size:clamp(34px,6vw,62px);font-weight:800;letter-spacing:-.01em;line-height:1.15;margin-top:22px}
+.hero h1 .site{display:block;font-size:.42em;font-weight:500;color:var(--gold-2);margin-top:10px;letter-spacing:.02em}
+.hero p.lead{color:var(--fg-2);max-width:62ch;margin:18px 0 0;font-size:16.5px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:30px}
+.meta div{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:12px 14px;min-width:0}
+.meta b{display:block;font-size:11.5px;font-weight:500;color:var(--fg-3);letter-spacing:.04em}
+.meta span{font-size:14px;font-weight:500}
+
+section{padding-block:52px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--gold);font-weight:600;text-transform:uppercase;display:flex;gap:12px;align-items:center}
+.eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(to left,transparent,var(--line))}
+.sec-title{font-size:clamp(22px,3.2vw,32px);font-weight:700;margin-top:8px}
+.sec-intro{color:var(--fg-2);max-width:66ch;margin:10px 0 0}
+.head{margin-bottom:28px}
+
+/* first impression */
+.impression{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:start}
+.impression>*{min-width:0}
+.impression h2{font-size:clamp(24px,3.6vw,38px);font-weight:800;line-height:1.35}
+.impression h2 em{font-style:normal;color:var(--gold-2)}
+.impression p{color:var(--fg-2)}
+.quote{border:1px solid var(--gold-line);background:var(--gold-dim);border-radius:var(--r-lg);padding:22px 24px}
+.quote .en{display:block;font-size:17px;line-height:1.6;color:var(--gold-2);font-style:italic}
+.quote small{display:block;color:var(--fg-3);margin-top:12px;font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:1px solid var(--line-2);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--fg-2)}
+
+/* score */
+.overall{display:flex;flex-wrap:wrap;gap:28px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-lg);padding:26px 28px;margin-bottom:18px}
+.overall .big{font-family:var(--f-display);font-weight:800;font-size:76px;line-height:1;color:var(--med)}
+.overall .big small{font-size:28px;color:var(--fg-3)}
+.overall>div:last-child{flex:1;min-width:0;min-inline-size:220px}
+.overall h3{font-size:19px;font-weight:700}
+.overall p{color:var(--fg-2);margin:6px 0 0;font-size:14.5px}
+.scores{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.sc{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:16px}
+.sc .lbl{font-size:13px;color:var(--fg-2);font-weight:500}
+.sc .val{font-family:var(--f-mono);font-size:30px;line-height:1.2;margin-top:6px}
+.bar{height:5px;border-radius:3px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:3px}
+.sc .note{font-size:12.5px;color:var(--fg-3);margin-top:8px;line-height:1.7}
+.g .val{color:var(--good)} .g .bar i{background:var(--good)}
+.y .val{color:var(--med)} .y .bar i{background:var(--med)}
+.o .val{color:var(--high)} .o .bar i{background:var(--high)}
+.r .val{color:var(--crit)} .r .bar i{background:var(--crit)}
+.fine{font-size:12.5px;color:var(--fg-3);margin-top:14px}
+
+/* strengths */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.str{border:1px solid var(--good-line);background:var(--surface);border-radius:var(--r-lg);padding:20px;display:flex;flex-direction:column;gap:8px}
+.str h3{font-size:16px;font-weight:700}
+.str p{margin:0;color:var(--fg-2);font-size:14px}
+.pill{align-self:flex-start;font-size:12px;border-radius:999px;padding:3px 11px;border:1px solid}
+.pill.good{color:var(--good);background:var(--good-dim);border-color:var(--good-line)}
+
+/* issues */
+.issues{display:flex;flex-direction:column;gap:16px}
+.issue{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-lg);overflow:hidden}
+.issue-h{display:flex;gap:12px;align-items:flex-start;padding:18px 22px;border-bottom:1px solid var(--line)}
+.issue-h>div{min-width:0}
+.sev{flex-shrink:0;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 11px;border:1px solid;margin-top:3px;white-space:nowrap}
+.sev.c{color:var(--crit);background:var(--crit-dim);border-color:var(--crit-line)}
+.sev.h{color:var(--high);background:var(--high-dim);border-color:var(--high-line)}
+.sev.m{color:var(--med);background:var(--med-dim);border-color:var(--med-line)}
+.issue-h h3{font-size:16.5px;font-weight:700;line-height:1.5}
+.issue-h p{margin:4px 0 0;font-size:13px;color:var(--fg-3)}
+.issue-b{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:18px 22px}
+.issue-b>div{min-width:0}
+.k{font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--fg-3);margin-bottom:6px}
+.issue-b p{margin:0;color:var(--fg-2);font-size:14px}
+.issue-b strong{color:var(--fg)}
+.why{grid-column:1/-1;background:var(--surface-2);border-radius:10px;padding:12px 16px;font-size:14px;color:var(--fg-2)}
+.steps{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.step{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--fg-2)}
+.step .n{flex-shrink:0;width:22px;height:22px;border-radius:50%;border:1px solid var(--gold-line);background:var(--gold-dim);color:var(--gold-2);font-family:var(--f-mono);font-size:11px;display:grid;place-items:center;margin-top:3px}
+
+/* ads plan */
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-lg);padding:20px;display:flex;flex-direction:column;gap:8px}
+.card .tag{font-family:var(--f-mono);font-size:11px;color:var(--gold);letter-spacing:.08em}
+.card h3{font-size:16px;font-weight:700}
+.card p{margin:0;font-size:14px;color:var(--fg-2)}
+.timeline{margin-top:22px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:18px 20px;overflow-x:auto}
+.timeline .k{margin-bottom:12px}
+.tl{display:grid;grid-template-columns:repeat(11,minmax(44px,1fr));gap:4px;min-width:560px;direction:rtl}
+.tl div{height:28px;border-radius:6px;background:var(--surface-2);position:relative}
+.tl div.on{background:linear-gradient(180deg,var(--gold-2),var(--gold))}
+.tl-lbl{display:grid;grid-template-columns:repeat(11,minmax(44px,1fr));gap:4px;min-width:560px;margin-top:6px;font-size:11.5px;color:var(--fg-3);text-align:center}
+.tl-note{font-size:13px;color:var(--fg-2);margin-top:12px}
+
+/* copy */
+.copy{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-lg);overflow:hidden}
+.copy+.copy{margin-top:14px}
+.copy-h{padding:12px 20px;border-bottom:1px solid var(--line);background:var(--surface-2);font-size:13px;font-weight:600;color:var(--fg-2)}
+.copy-c{display:grid;grid-template-columns:1fr 1fr}
+.copy-c>div{padding:18px 20px;min-width:0}
+.copy-c>div+div{border-inline-start:1px solid var(--line)}
+.t-before{font-size:11.5px;font-weight:700;color:var(--crit);margin-bottom:8px}
+.t-after{font-size:11.5px;font-weight:700;color:var(--good);margin-bottom:8px}
+.box-b{border:1px solid var(--crit-line);background:var(--crit-dim);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--fg-2)}
+.box-a{border:1px solid var(--good-line);background:var(--good-dim);border-radius:10px;padding:12px 14px;font-size:14px}
+.copy-w{padding:11px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--fg-2)}
+.copy-w b{color:var(--gold-2)}
+
+/* matrix */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-lg)}
+table{width:100%;border-collapse:collapse;min-width:620px;background:var(--surface)}
+th{font-size:12px;font-weight:600;color:var(--fg-3);text-align:right;padding:12px 16px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+td{padding:13px 16px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td small{display:block;color:var(--fg-3);font-size:12.5px}
+.p{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid;white-space:nowrap}
+.p1{color:var(--crit);background:var(--crit-dim);border-color:var(--crit-line)}
+.p2{color:var(--high);background:var(--high-dim);border-color:var(--high-line)}
+.p3{color:var(--med);background:var(--med-dim);border-color:var(--med-line)}
+.dots{display:flex;gap:4px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line-2)}
+.dots i.f{background:var(--gold)}
+
+/* summary */
+.sum{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-lg);padding:28px}
+.sum>p{color:var(--fg-2);max-width:70ch;margin:0 0 20px}
+.sum-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sum-g>div{border:1px solid var(--line);background:var(--surface-2);border-radius:var(--r);padding:18px;min-width:0}
+.sum-g h3{font-size:14px;font-weight:700;margin-bottom:8px}
+.sum-g ul{list-style:none;margin:0;padding:0}
+.sum-g li{font-size:14px;color:var(--fg-2);padding:6px 0;border-bottom:1px solid var(--line)}
+.sum-g li:last-child{border-bottom:0}
+.h-good{color:var(--good)} .h-crit{color:var(--crit)}
+.top3{grid-column:1/-1;border:1px solid var(--gold-line)!important;background:var(--gold-dim)!important}
+.top3 h3{color:var(--gold-2)}
+.t3{display:flex;gap:12px;align-items:flex-start;margin-top:12px}
+.t3 .n{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1a1408;font-weight:700;display:grid;place-items:center;font-family:var(--f-mono);font-size:13px}
+.t3 b{display:block;font-weight:600}
+.t3 span{color:var(--fg-2);font-size:13.5px}
+
+/* proof + cta */
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.proof>div{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-lg);padding:22px}
+.proof .fig{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,4.5vw,42px);color:var(--gold-2);line-height:1.2}
+.proof p{margin:8px 0 0;color:var(--fg-2);font-size:14px}
+.cta{padding-block:60px;border-bottom:0}
+.cta-box{border:1px solid var(--gold-line);border-radius:24px;background:radial-gradient(700px 300px at 20% 0%,rgba(212,173,106,.18),transparent 65%),var(--surface);padding:36px 30px;text-align:center}
+.cta-box h2{font-size:clamp(24px,3.6vw,36px);font-weight:800}
+.cta-box p{color:var(--fg-2);max-width:56ch;margin:12px auto 0}
+.cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--gold);background:var(--gold);color:#1a1408}
+.btn:focus-visible,.copybtn:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+.wa{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line-2);border-radius:999px;padding:10px 12px 10px 18px;color:var(--fg)}
+.copybtn{font:inherit;font-size:13px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--fg-2);border-radius:999px;padding:4px 12px;cursor:pointer}
+footer{padding-block:26px;text-align:center;color:var(--fg-3);font-size:12.5px}
+footer b{color:var(--gold);letter-spacing:.12em;font-family:var(--f-mono);font-weight:500}
+
+@media (max-width:760px){
+  .impression,.issue-b,.copy-c,.sum-g{grid-template-columns:1fr}
+  .copy-c>div+div{border-inline-start:0;border-top:1px solid var(--line)}
+  .hero{padding-block:40px 32px}
+  section{padding-block:40px}
+  .overall{padding:20px}
+  .sum{padding:18px}
+  .cta-box{padding:28px 18px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .bar i{transform-origin:right;animation:grow .9s ease-out both}
+  @keyframes grow{from{transform:scaleX(.15)}to{transform:scaleX(1)}}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">Brand Growth · تحليل الموقع ورحلة الشراء</span>
+    <h1>ARONAH<span class="site en">byaronah.com</span></h1>
+    <p class="lead">راجعنا موقعكم بالنسختين العربية والإنجليزية، وصفحات القطع، والسلة والسياسات، وإعلاناتكم في مكتبة إعلانات ميتا. كل ملاحظة هنا مبنية على شي شفناه فعلًا، ومعها التعديل المقترح بالضبط.</p>
+    <div class="meta">
+      <div><b>البراند</b><span>ARONAH · فساتين سهرة</span></div>
+      <div><b>السوق</b><span>الكويت + الخليج (7 عملات)</span></div>
+      <div><b>المنصة</b><span>WooCommerce (ووردبريس)</span></div>
+      <div><b>الأسعار</b><span class="num">90 – 330 KWD</span></div>
+      <div><b>الدفع</b><span>MyFatoorah</span></div>
+      <div><b>التوصيل</b><span>أسبوع داخل وخارج الكويت</span></div>
+      <div><b>نموذج البيع</b><span>تفصيل على الطلب · بيع نهائي</span></div>
+      <div><b>تاريخ المراجعة</b><span>30 سبتمبر 2026</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap impression">
+    <div>
+      <div class="eyebrow">الانطباع الأول</div>
+      <h2 style="margin-top:10px">قطع سهرة <em>تلمع في الإعلان</em>، والموقع يحتاج يلحق نفس المستوى</h2>
+      <p>ARONAH عندها كل اللي يحتاجه براند سهرة فاخر: تصوير قوي، أسماء قطع لها شخصية (GOLDEN، DIVINE، OPAL، ECLIPSE)، تفصيل على الطلب مع خيار مقاس مخصص، ومتجر يعرض الأسعار بعملات الخليج كلها. الفجوة في التفاصيل الصغيرة بين الإعلان والطلب: نسخة إنجليزية ما تعرض أحدث القطع، ووصف مشاركة تلقائي يطلع تحت الإعلانات، وصفحة منتج ما تجاوب أهم سؤال عند العميلة قبل ما تدفع 160 دينار: هل المقاس بيضبط؟</p>
+      <div class="chips">
+        <span class="chip">تفصيل على الطلب</span><span class="chip">مقاس مخصص</span><span class="chip">7 عملات خليجية</span><span class="chip">Meta Pixel مركب</span><span class="chip">زر واتساب في كل صفحة</span>
+      </div>
+    </div>
+    <div class="quote">
+      <span class="en">"Soft reflections, fluid movement, and a metallic glow that catches the light from every angle."</span>
+      <small>من كابشن GOLDEN على إنستقرام. هذا بالضبط الإحساس اللي لازم يوصل من صفحة القطعة نفسها، مو بس من الريل.</small>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">تقييم الموقع</div><h2 class="sec-title">وين يقف الموقع اليوم</h2></div>
+    <div class="overall">
+      <div class="big num">58<small>/100</small></div>
+      <div>
+        <h3>أساس قوي للخليج، وتفاصيل تحويل ناقصة</h3>
+        <p>الهوية والتصوير والعملات والتتبع جاهزة. اللي يسحب التقييم تحت: صفحات منتجات ما تطمّن على المقاس، ونسختين للموقع ما تعرضان نفس القطع، وبطء التحميل، ووصف المشاركة اللي يطلع في الإعلانات.</p>
+      </div>
+    </div>
+    <div class="scores">
+      <div class="sc g"><div class="lbl">الهوية والتصوير</div><div class="val">88</div><div class="bar"><i style="width:88%"></i></div><div class="note">صور استوديو نظيفة وأسماء قطع قوية.</div></div>
+      <div class="sc g"><div class="lbl">الجاهزية للخليج</div><div class="val">80</div><div class="bar"><i style="width:80%"></i></div><div class="note">KWD وSAR وQAR وAED وOMR وBHD وUSD، وتوصيل خلال أسبوع.</div></div>
+      <div class="sc y"><div class="lbl">التتبع</div><div class="val">70</div><div class="bar"><i style="width:70%"></i></div><div class="note">Pixel ميتا موجود. ما لقينا Pixel لتيك توك أو سناب.</div></div>
+      <div class="sc o"><div class="lbl">صفحات المنتجات</div><div class="val">50</div><div class="bar"><i style="width:50%"></i></div><div class="note">وصف سطرين، بدون طول المودل ولا نوع القماش ولا فيديو.</div></div>
+      <div class="sc o"><div class="lbl">تناسق العربي والإنجليزي</div><div class="val">45</div><div class="bar"><i style="width:45%"></i></div><div class="note">"أحدث تشكيلة" تختلف بين النسختين.</div></div>
+      <div class="sc o"><div class="lbl">سرعة التحميل</div><div class="val">40</div><div class="bar"><i style="width:40%"></i></div><div class="note">صفحة DIVINE أخذت حوالي 9 ثواني وحجمها حوالي 5 ميقا في تجربتنا.</div></div>
+      <div class="sc r"><div class="lbl">الثقة والتقييمات</div><div class="val">35</div><div class="bar"><i style="width:35%"></i></div><div class="note">ما في تقييمات عميلات، وسياسة البيع النهائي ما تبان قبل الدفع.</div></div>
+      <div class="sc r"><div class="lbl">جاهزية الروابط للإعلانات</div><div class="val">35</div><div class="bar"><i style="width:35%"></i></div><div class="note">وصف تلقائي "Select options…" تحت إعلانات سابقة.</div></div>
+    </div>
+    <p class="fine">التقييم من فريق Brand Growth بناءً على مراجعة الموقع يوم 30 سبتمبر 2026، وهو لترتيب الأولويات مو قياس رسمي.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">نقاط القوة</div><h2 class="sec-title">اللي نبني عليه</h2></div>
+    <div class="grid2">
+      <div class="str"><h3>هوية سهرة واضحة وتصوير بمستوى عالي</h3><p>خلفيات نظيفة، إضاءة مدروسة، وقطع تتصور وهي تتحرك. هذا محتوى إعلاني جاهز أغلب البراندات تصرف عليه وايد.</p><span class="pill good">جاهز يتحول لإعلانات</span></div>
+      <div class="str"><h3>متجر يتكلم بعملة كل عميلة خليجية</h3><p>العميلة في الرياض أو الدوحة تشوف السعر بعملتها من أول صفحة، والتوصيل خلال أسبوع. هذي ميزة ما عند كل البراندات الكويتية.</p><span class="pill good">يفتح سوق الخليج كله</span></div>
+      <div class="str"><h3>تفصيل على الطلب مع خيار "Customized"</h3><p>كل قطعة تنفصل للعميلة، ومع مقاسات من XS لين 4XL وخيار مقاس مخصص. هذا بحد ذاته رسالة فخامة تستاهل تنقال بصوت أعلى.</p><span class="pill good">قيمة تبرر السعر</span></div>
+      <div class="str"><h3>Pixel ميتا مركب، ودفع وواتساب جاهزين</h3><p>الأساس التقني للإعلانات موجود: التتبع، بوابة دفع MyFatoorah، وزر واتساب ظاهر في كل صفحة للي تحتاج تسأل قبل ما تطلب.</p><span class="pill good">نقدر نبدأ بسرعة</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">الملاحظات والتعديلات</div><h2 class="sec-title">اللي يوقف الطلبات اليوم</h2><p class="sec-intro">مرتبة من الأعجل للأقل. كل واحدة فيها وش شفنا، وليش تأثر على المبيعات، والتعديل بالضبط.</p></div>
+    <div class="issues">
+
+      <article class="issue">
+        <div class="issue-h"><span class="sev c">عاجل</span><div><h3>وصف تلقائي يطلع تحت إعلاناتكم بدل وصف القطعة</h3><p>روابط المنتجات · إعلانات ميتا والواتساب</p></div></div>
+        <div class="issue-b">
+          <div><div class="k">وش شفنا</div><p>في مكتبة إعلانات ميتا، إعلانات سابقة فيها رابط الموقع ويطلع تحتها: <strong class="en">"Select options This product has multiple variants. The options may be chosen on the product page"</strong>. هذا نص تلقائي من WooCommerce.</p></div>
+          <div><div class="k">ليش يهم</div><p>هذا أول نص تقراه العميلة تحت صورة فخمة. نفس النص يطلع لما أحد يرسل رابط القطعة في الواتساب. يكسر إحساس الفخامة قبل ما تدخل الموقع.</p></div>
+          <div class="steps">
+            <div class="step"><span class="n">1</span><span>من إضافة الـSEO في ووردبريس (Yoast أو Rank Math)، اكتبوا لكل قطعة "وصف ميتا" من سطر واحد.</span></div>
+            <div class="step"><span class="n">2</span><span>جربوا الرابط في أداة Sharing Debugger من ميتا واضغطوا "Scrape Again" عشان يتحدث الوصف.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="issue">
+        <div class="issue-h"><span class="sev c">عاجل</span><div><h3>النسخة الإنجليزية ما تعرض أحدث القطع</h3><p>الصفحة الرئيسية · قسم LATEST COLLECTION</p></div></div>
+        <div class="issue-b">
+          <div><div class="k">وش شفنا</div><p>في الإنجليزي، "LATEST COLLECTION" يعرض <strong>قطعتين بس</strong>: OPAL وDIVINE. في العربي نفس القسم يعرض GOLDEN وOBSESSION وDIVINE وAFTERGLOW وNIGHT وECLIPSE وغيرها.</p></div>
+          <div><div class="k">ليش يهم</div><p>GOLDEN هي القطعة اللي عليها أغلب محتواكم وإعلاناتكم الأخيرة. العميلة اللي تفتح الموقع بالإنجليزي ما تلقاها في أول شاشة.</p></div>
+          <div class="steps">
+            <div class="step"><span class="n">1</span><span>خلّوا قسم أحدث تشكيلة في النسختين يسحب نفس المنتجات (نفس التصنيف أو نفس الـShortcode).</span></div>
+            <div class="step"><span class="n">2</span><span>حطوا GOLDEN أول قطعة، لأنها القطعة اللي الإعلانات توصل الناس عشانها.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="issue">
+        <div class="issue-h"><span class="sev h">عالية</span><div><h3>صفحة القطعة ما تجاوب سؤال المقاس، والبيع نهائي</h3><p>صفحات المنتجات · مثال: DIVINE بـ 160 دينار</p></div></div>
+        <div class="issue-b">
+          <div><div class="k">وش شفنا</div><p>وصف من سطرين، جدول مقاسات كصورة، وقائمة مقاسات مع خيار "Customized" بدون شرح. ما في طول المودل ولا المقاس اللي لابسته ولا نوع القماش. وقائمة المقاسات تنتقل من <span class="en">L</span> إلى <span class="en">2XL</span> مباشرة، فتأكدوا إن هذا مقصود.</p></div>
+          <div><div class="k">ليش يهم</div><p>سياسة الموقع إن كل قطعة تنفصل على الطلب والبيع نهائي. يعني العميلة الجديدة تتحمل كل المخاطرة، وأي شك في المقاس يخليها تطلع من الصفحة.</p></div>
+          <div class="steps">
+            <div class="step"><span class="n">1</span><span>تحت السعر: طول المودل والمقاس اللي لابسته، ونوع القماش، وطريقة العناية.</span></div>
+            <div class="step"><span class="n">2</span><span>تحت خيار Customized: جملة تشرح وش المقاسات اللي تحتاجونها وكيف ترسلها العميلة (واتساب مثلًا).</span></div>
+            <div class="step"><span class="n">3</span><span>سطر واضح قبل زر الإضافة للسلة إن القطعة تنفصل على الطلب والبيع نهائي، مع دعوة للتواصل قبل الطلب.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="issue">
+        <div class="issue-h"><span class="sev h">عالية</span><div><h3>الصفحة ثقيلة وبطيئة على الموبايل</h3><p>سرعة التحميل · صفحة DIVINE</p></div></div>
+        <div class="issue-b">
+          <div><div class="k">وش شفنا</div><p>في تجربتنا أخذت صفحة DIVINE حوالي <strong class="num">9</strong> ثواني لين حملت بالكامل، وحجم اللي نزل حوالي <strong class="num">5 MB</strong>. أغلبه صور.</p></div>
+          <div><div class="k">ليش يهم</div><p>أغلب اللي يجون من إعلانات إنستقرام على جوال، وكل ثانية انتظار تخسركم جزء منهم قبل ما يشوفون القطعة.</p></div>
+          <div class="steps">
+            <div class="step"><span class="n">1</span><span>حوّلوا الصور لـ WebP وصغّروها لعرض 1600 بكسل كحد أقصى قبل الرفع.</span></div>
+            <div class="step"><span class="n">2</span><span>فعّلوا إضافة كاش وضغط صور (مثل LiteSpeed Cache أو ShortPixel) واختبروا على PageSpeed Insights.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="issue">
+        <div class="issue-h"><span class="sev m">متوسطة</span><div><h3>تكلفة الشحن للخليج ما تبان قبل السلة</h3><p>السلة والدفع</p></div></div>
+        <div class="issue-b">
+          <div><div class="k">وش شفنا</div><p>مدة التوصيل مكتوبة داخل تبويب "Delivery Terms" في كل منتج (أسبوع تقريبًا داخل وخارج الكويت). ما لقينا تكلفة الشحن لدول الخليج قبل السلة، ولا أيقونات طرق الدفع.</p></div>
+          <div><div class="k">التعديل</div><p>سطر تحت السعر مباشرة: <strong>"التوصيل للخليج خلال أسبوع · الشحن X"</strong>، وأيقونات طرق الدفع المتاحة تحت زر الإضافة للسلة.</p></div>
+        </div>
+      </article>
+
+      <article class="issue">
+        <div class="issue-h"><span class="sev m">متوسطة</span><div><h3>النسخة العربية فيها أزرار بالإنجليزي</h3><p>تجربة العميلة العربية</p></div></div>
+        <div class="issue-b">
+          <div><div class="k">وش شفنا</div><p>في الصفحة العربية أزرار مثل <span class="en">"Add to cart"</span> و<span class="en">"SHOP NOW"</span> ما زالت بالإنجليزي.</p></div>
+          <div><div class="k">التعديل</div><p>ترجمة الأزرار من إعدادات إضافة اللغات، مع إبقاء أسماء القطع بالإنجليزي لأنها جزء من الهوية.</p></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">خطة الإعلانات</div><h2 class="sec-title">من دفعات قصيرة لمبيعات ثابتة</h2><p class="sec-intro">هذا الجزء اللي نشتغل عليه في Brand Growth. إعلاناتكم في مكتبة ميتا تشتغل على فترات قصيرة وتوقف، والمحتوى نفسه يستاهل يشتغل طول الوقت.</p></div>
+    <div class="timeline">
+      <div class="k">فترات إعلاناتكم في مكتبة إعلانات ميتا (نوفمبر 2025 – سبتمبر 2026)</div>
+      <div class="tl" aria-hidden="true"><div class="on"></div><div class="on"></div><div></div><div></div><div></div><div></div><div></div><div class="on"></div><div class="on"></div><div class="on"></div><div class="on"></div></div>
+      <div class="tl-lbl"><span>نوفمبر</span><span>ديسمبر</span><span>يناير</span><span>فبراير</span><span>مارس</span><span>أبريل</span><span>مايو</span><span>يونيو</span><span>يوليو</span><span>أغسطس</span><span>سبتمبر</span></div>
+      <p class="tl-note">الشهور الذهبية فيها إعلانات لكم، بس كل فترة كانت كم يوم: 25–30 نوفمبر، 29–30 ديسمبر، 22 يونيو – 5 يوليو، 22–25 أغسطس، وإعلان بخصم 10% بدأ 29 سبتمبر.</p>
+    </div>
+    <div class="plan" style="margin-top:14px">
+      <div class="card"><span class="tag">01 · META</span><h3>حملة مستمرة بدل الدفعات</h3><p>ميزانية يومية ثابتة تجرب أكثر من فكرة على GOLDEN وDIVINE وOPAL، ونزيد الصرف على اللي يبيع بدل ما يوقف الإعلان بعد كم يوم.</p></div>
+      <div class="card"><span class="tag">02 · RETARGETING</span><h3>ترجيع اللي زاروا وما طلبوا</h3><p>الـPixel موجود، يعني نقدر نرجّع العميلة اللي شافت DIVINE وما كملت، بفيديو القطعة وهي تتحرك ورسالة عن التفصيل على مقاسها.</p></div>
+      <div class="card"><span class="tag">03 · GCC</span><h3>الرياض والدوحة بعملتهم</h3><p>بما إن الموقع يعرض السعر بعملة كل دولة، نفتح حملات للسعودية وقطر والإمارات بنفس المحتوى، ونقيس أي سوق يطلب أكثر.</p></div>
+      <div class="card"><span class="tag">04 · CONTENT</span><h3>محتوى يكمل شغل الإعلان</h3><p>آخر بوست على الحساب من 28 مايو. اللي يضغط على الإعلان ويفتح الحساب يبي يشوف حياة: القطعة ملبوسة، كواليس التفصيل، وعميلات لبسوها.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">تحسين النصوص</div><h2 class="sec-title">نصوص جاهزة تنسخونها</h2></div>
+
+    <div class="copy">
+      <div class="copy-h">وصف المشاركة لقطعة DIVINE (يطلع تحت الإعلان وفي الواتساب)</div>
+      <div class="copy-c">
+        <div><div class="t-before">الحالي</div><div class="box-b en">Select options This product has multiple variants. The options may be chosen on the product page</div></div>
+        <div><div class="t-after">المقترح</div><div class="box-a">DIVINE · فستان سهرة بكورسيه مدمج ودرابيه ناعم ولمسة معدنية. يتفصل على مقاسج ويوصلج خلال أسبوع.</div></div>
+      </div>
+      <div class="copy-w"><b>ليش:</b> يوصف القطعة ويذكر أقوى ميزتين (تفصيل على المقاس، وتوصيل خلال أسبوع) في سطر واحد.</div>
+    </div>
+
+    <div class="copy">
+      <div class="copy-h">وصف صفحة القطعة</div>
+      <div class="copy-c">
+        <div><div class="t-before">الحالي</div><div class="box-b en">A sculpted evening dress with built-in corset, soft draping, and a refined metallic finish. Designed to shape, support and move with effortless elegance.</div></div>
+        <div><div class="t-after">المقترح</div><div class="box-a">نفس الوصف، وتحته:<br>القماش: [نوع القماش]<br>المودل: طولها [ـــ] سم وتلبس مقاس [ـــ]<br>التفصيل: تنفصل على مقاسج خلال أسبوع. اخترتي Customized؟ نتواصل معج على الواتساب نأخذ المقاسات.</div></div>
+      </div>
+      <div class="copy-w"><b>ليش:</b> الوصف الحالي جميل، بس ما يجاوب الأسئلة اللي تقرر الشراء. الإضافات تخلي العميلة تطلب وهي متطمنة.</div>
+    </div>
+
+    <div class="copy">
+      <div class="copy-h">سطر السياسة فوق زر الإضافة للسلة</div>
+      <div class="copy-c">
+        <div><div class="t-before">الحالي</div><div class="box-b">موجودة في صفحة منفصلة بس: <span class="en">"All ARONAH pieces are made to order. Therefore, all sales are final…"</span></div></div>
+        <div><div class="t-after">المقترح</div><div class="box-a">كل قطعة تنفصل خصيصًا لج، لذلك البيع نهائي. محتارة في المقاس؟ كلمينا على الواتساب قبل الطلب ونساعدج.</div></div>
+      </div>
+      <div class="copy-w"><b>ليش:</b> نفس السياسة، بس تنقال كاهتمام بالعميلة بدل ما تكتشفها بعد الدفع.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">الأولويات</div><h2 class="sec-title">وش تبدون فيه أول</h2></div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>التعديل</th><th>الأولوية</th><th>الجهد</th><th>التأثير المتوقع</th></tr></thead>
+        <tbody>
+          <tr><td><strong>وصف مشاركة لكل قطعة</strong><small>يصلح شكل الإعلانات وروابط الواتساب</small></td><td><span class="p p1">الحين</span></td><td><div class="dots"><i class="f"></i><i></i><i></i><i></i></div></td><td>عالي</td></tr>
+          <tr><td><strong>توحيد "أحدث تشكيلة" في النسختين</strong><small>GOLDEN أول قطعة</small></td><td><span class="p p1">الحين</span></td><td><div class="dots"><i class="f"></i><i></i><i></i><i></i></div></td><td>عالي</td></tr>
+          <tr><td><strong>معلومات المقاس والقماش وسطر السياسة</strong><small>في كل صفحة منتج</small></td><td><span class="p p2">هالأسبوع</span></td><td><div class="dots"><i class="f"></i><i class="f"></i><i></i><i></i></div></td><td>عالي جدًا</td></tr>
+          <tr><td><strong>ضغط الصور وتفعيل الكاش</strong><small>هدف: الصفحة تفتح في أقل من 3 ثواني</small></td><td><span class="p p2">هالأسبوع</span></td><td><div class="dots"><i class="f"></i><i class="f"></i><i></i><i></i></div></td><td>عالي</td></tr>
+          <tr><td><strong>تكلفة الشحن للخليج تحت السعر</strong><small>وأيقونات طرق الدفع</small></td><td><span class="p p3">هالشهر</span></td><td><div class="dots"><i class="f"></i><i></i><i></i><i></i></div></td><td>متوسط</td></tr>
+          <tr><td><strong>ترجمة أزرار النسخة العربية</strong><small>Add to cart وSHOP NOW</small></td><td><span class="p p3">هالشهر</span></td><td><div class="dots"><i class="f"></i><i></i><i></i><i></i></div></td><td>متوسط</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">الخلاصة</div><h2 class="sec-title">الملخص</h2></div>
+    <div class="sum">
+      <p>ARONAH عندها المنتج والتصوير والتقنية اللي يحتاجها براند سهرة يبيع في الخليج كله. اللي ناقص تفاصيل بين الإعلان والطلب: الرابط يطلع بشكل مرتب، والعميلة تلقى القطعة اللي شافتها، وتعرف إن المقاس بيضبط قبل ما تدفع.</p>
+      <div class="sum-g">
+        <div><h3 class="h-good">اللي عندكم</h3><ul><li>تصوير وهوية بمستوى عالي</li><li>7 عملات وتوصيل خلال أسبوع</li><li>تفصيل على الطلب وخيار مقاس مخصص</li><li>Pixel ميتا وMyFatoorah وواتساب</li></ul></div>
+        <div><h3 class="h-crit">اللي ناقص</h3><ul><li>وصف مشاركة تلقائي تحت الإعلانات</li><li>أحدث تشكيلة تختلف بين النسختين</li><li>معلومات المقاس والقماش</li><li>سرعة التحميل على الجوال</li></ul></div>
+        <div class="top3"><h3>أهم 3 خطوات الحين</h3>
+          <div class="t3"><span class="n">1</span><div><b>اكتبوا وصف مشاركة لكل قطعة</b><span>تعديل من دقايق يغير شكل كل إعلان وكل رابط ينرسل.</span></div></div>
+          <div class="t3"><span class="n">2</span><div><b>حطوا GOLDEN أول قطعة في النسختين</b><span>العميلة اللي تجي من الإعلان تلقى اللي شافته.</span></div></div>
+          <div class="t3"><span class="n">3</span><div><b>أضيفوا المقاس والقماش وسطر السياسة في صفحة القطعة</b><span>أكبر سبب تردد في قطعة تنفصل على الطلب وما تنرجع.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">شغلنا</div><h2 class="sec-title">نتائج حققناها مع براندات أزياء مشابهة</h2></div>
+    <div class="proof">
+      <div><div class="fig">100K ← 400K</div><p>براند أزياء زادت مبيعاته من 100 ألف ريال شهريًا لـ 400 ألف ريال شهريًا، وكل ريال إعلان رجع أكثر من 9 ريال مبيعات.</p></div>
+      <div><div class="fig">500K</div><p>براند أزياء ثاني وصلت مبيعاته 500 ألف ريال بنفس الميزانية الإعلانية اللي كان يصرفها.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-box">
+      <h2>نشرح لكم الخطة كاملة في 30 دقيقة</h2>
+      <p>استشارة مجانية نمشي فيها على هالتحليل، وخطة الإعلانات لـ ARONAH. ونشتغل بدون أي دفع قبل النتائج: أتعابنا نسبة من النتائج فقط.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://calendly.com/brandgrowthagency1-info/30min" target="_blank" rel="noopener">احجزوا الاستشارة المجانية</a>
+        <span class="wa">واتساب: <span class="num" id="wa">+201013513319</span><button class="copybtn" id="copywa" type="button">نسخ</button></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><b>BRAND GROWTH</b><br>تحليل موقع ARONAH · سبتمبر 2026 · معد خصيصًا لفريق ARONAH</footer>
+
+<script>
+document.getElementById('copywa').addEventListener('click',function(){
+  var b=this,t=document.getElementById('wa').textContent;
+  var done=function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ'},1600)};
+  try{navigator.clipboard.writeText(t).then(done,function(){sel()})}catch(e){sel()}
+  function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('wa'));var s=getSelection();s.removeAllRanges();s.addRange(r)}
+});
+</script>
+</body>
+</html>

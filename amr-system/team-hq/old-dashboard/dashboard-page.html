@@ -1,0 +1,698 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  /* Brand Growth: black + gold, the same look as the outreach emails */
+  #dash-root { --dash-gutter: 0; }
+  .bgx {
+    --ink: #110d06; --panel: #1a140b; --panel-2: #221a0e; --line: rgba(212, 173, 106, 0.18); --line-2: rgba(212, 173, 106, 0.32);
+    --gold: #d4ad6a; --gold-2: #f0cf93; --bronze: #8c6d3f; --sand: #5d4a2c;
+    --text: #f4ecdc; --muted: #a8987c; --ok: #7cc79b; --warn: #e6b555; --bad: #e57f6e;
+    color-scheme: dark; background: var(--ink); color: var(--text); direction: rtl; text-align: right;
+    font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body);
+    border-radius: calc(var(--cds-radius) * 1.5); overflow: hidden;
+  }
+  .bgx * { box-sizing: border-box; }
+  .bgx-top { padding: 28px max(16px, 3vw) 0; background: radial-gradient(120% 140% at 100% 0%, rgba(212, 173, 106, 0.16), transparent 55%), var(--ink); border-bottom: 1px solid var(--line); }
+  .bgx-brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .bgx-mark { display: flex; align-items: center; gap: 12px; }
+  .bgx-mark .seal { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--gold); display: grid; place-items: center; color: var(--gold-2); font-family: var(--font-anthropic-serif); font-size: 15px; letter-spacing: 0.04em; }
+  .bgx-mark .name { font-size: 11px; letter-spacing: 0.32em; color: var(--gold); text-transform: uppercase; }
+  .bgx-mark h1 { margin: 2px 0 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(22px, 3vw, 30px); color: var(--text); }
+  .bgx-asof { display: flex; align-items: center; gap: 8px; font-size: var(--cds-font-size-caption); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+  .bgx-asof .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(124, 199, 155, 0.18); }
+  .bgx-asof b { color: var(--gold-2); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .bgx-take { margin: 18px 0 0; max-width: 72ch; color: var(--muted); line-height: 1.8; font-size: 15px; }
+  .bgx-take b { color: var(--gold-2); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .bgx-tabs { display: flex; gap: 4px; margin-top: 22px; overflow-x: auto; }
+  .bgx-tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); font: inherit; font-size: 14px; padding: 10px 14px 12px; cursor: pointer; white-space: nowrap; }
+  .bgx-tab:hover { color: var(--text); }
+  .bgx-tab[aria-selected="true"] { color: var(--gold-2); border-bottom-color: var(--gold); }
+  .bgx-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; border-radius: 4px; }
+  .bgx-tab .badge { display: inline-block; min-width: 20px; padding: 0 6px; margin-inline-start: 6px; border-radius: 999px; background: rgba(212, 173, 106, 0.16); color: var(--gold-2); font-size: 11px; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+  .bgx-body { padding: 24px max(16px, 3vw) 32px; display: flex; flex-direction: column; gap: 28px; }
+  .bgx-page { display: flex; flex-direction: column; gap: 28px; }
+  .bgx-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .bgx-kpi { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: var(--cds-radius); padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; position: relative; }
+  .bgx-kpi.lead { border-color: var(--line-2); }
+  .bgx-kpi .lbl { color: var(--muted); font-size: 12px; }
+  .bgx-kpi .num { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 32px; line-height: 1.05; color: var(--text); font-variant-numeric: tabular-nums; }
+  .bgx-kpi.lead .num { color: var(--gold-2); }
+  .bgx-kpi .sub { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .bgx-kpi .chg { font-weight: 500; }
+  .bgx-kpi .chg.up { color: var(--ok); } .bgx-kpi .chg.down { color: var(--bad); }
+  .bgx-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
+  .bgx-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--cds-radius); padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .bgx-card h2 { margin: 0; font-size: 15px; font-weight: 500; color: var(--text); }
+  .bgx-card .hint { margin: -6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+  .bgx-chart { position: relative; min-height: 230px; width: 100%; }
+  .bgx-chart svg { display: block; width: 100%; overflow: visible; }
+  .bgx-chart .axis text { fill: var(--muted); font-size: 11px; font-family: var(--font-anthropic-sans); }
+  .bgx-chart .axis path, .bgx-chart .axis line { stroke: var(--line-2); }
+  .bgx-chart .grid line { stroke: var(--line); }
+  .bgx-tip { position: absolute; top: 0; pointer-events: none; background: #2a2010; border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 10px; font-size: 12px; color: var(--text); white-space: nowrap; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+  .bgx-tip b { color: var(--gold-2); font-weight: 500; }
+  .bgx-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .bgx-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-inline-end: 6px; vertical-align: -1px; }
+  .bgx-funnel { display: flex; flex-direction: column; gap: 10px; min-height: 170px; }
+  .bgx-fstep { display: grid; grid-template-columns: 8.5em 1fr 4.5em; gap: 10px; align-items: center; }
+  .bgx-fstep .lbl { font-size: 13px; color: var(--text); }
+  .bgx-fstep .track { height: 26px; background: rgba(212, 173, 106, 0.07); border-radius: 6px; overflow: hidden; }
+  .bgx-fstep .fill { height: 100%; border-radius: 6px; background: linear-gradient(270deg, var(--gold), var(--bronze)); display: flex; align-items: center; justify-content: flex-start; padding-inline-start: 8px; color: var(--ink); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 2px; }
+  .bgx-fstep .pct { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: left; }
+  .bgx-bars { display: flex; flex-direction: column; gap: 9px; min-height: 150px; }
+  .bgx-bar { display: grid; grid-template-columns: 7.5em 1fr 5.5em; gap: 10px; align-items: center; font-size: 13px; }
+  .bgx-bar .track { height: 10px; background: rgba(212, 173, 106, 0.07); border-radius: 5px; overflow: hidden; }
+  .bgx-bar .fill { height: 100%; border-radius: 5px; }
+  .bgx-bar .val { color: var(--muted); font-size: 12px; text-align: left; font-variant-numeric: tabular-nums; }
+  .bgx-bar .val b { color: var(--text); font-weight: 500; }
+  .bgx-tablewrap { overflow: auto; border: 1px solid var(--line); border-radius: var(--cds-radius); max-height: 560px; background: var(--panel); }
+  .bgx-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .bgx-table th { position: sticky; top: 0; z-index: 1; background: var(--panel-2); color: var(--gold); font-weight: 500; font-size: 11px; letter-spacing: 0.04em; text-align: right; padding: 10px 12px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+  .bgx-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--text); }
+  .bgx-table tbody tr:hover td { background: rgba(212, 173, 106, 0.05); }
+  .bgx-table tr:last-child td { border-bottom: 0; }
+  .bgx-table td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bgx-table td.muted { color: var(--muted); }
+  .bgx-table td.reply { min-width: 260px; max-width: 480px; color: var(--muted); line-height: 1.65; }
+  .bgx-table td.empty { color: var(--muted); text-align: center; padding: 28px; }
+  .bgx-table td.err { color: var(--bad); text-align: center; padding: 28px; }
+  .bgx-table a { color: var(--gold-2); text-decoration: none; border-bottom: 1px dotted var(--line-2); }
+  .bgx-table a:hover { border-bottom-color: var(--gold); }
+  .bgx-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; white-space: nowrap; border: 1px solid var(--line-2); color: var(--muted); }
+  .bgx-pill.ok { color: var(--ok); border-color: rgba(124, 199, 155, 0.45); background: rgba(124, 199, 155, 0.08); }
+  .bgx-pill.warn { color: var(--warn); border-color: rgba(230, 181, 85, 0.45); background: rgba(230, 181, 85, 0.08); }
+  .bgx-pill.bad { color: var(--bad); border-color: rgba(229, 127, 110, 0.45); background: rgba(229, 127, 110, 0.08); }
+  .bgx-pill.gold { color: var(--gold-2); border-color: var(--line-2); background: rgba(212, 173, 106, 0.1); }
+  .bgx-heat { display: inline-flex; gap: 2px; vertical-align: middle; margin-inline-start: 6px; }
+  .bgx-heat i { width: 4px; height: 12px; border-radius: 1px; background: rgba(212, 173, 106, 0.18); }
+  .bgx-heat i.on { background: var(--gold); }
+  .bgx-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .bgx-input, .bgx-select { font: inherit; font-size: 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 12px; min-width: 0; }
+  .bgx-input { flex: 1 1 220px; max-width: 340px; }
+  .bgx-input::placeholder { color: var(--muted); }
+  .bgx-input:focus-visible, .bgx-select:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .bgx-count { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .bgx-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .bgx-chip { appearance: none; font: inherit; font-size: 12px; cursor: pointer; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bgx-chip[aria-pressed="true"] { background: rgba(212, 173, 106, 0.16); color: var(--gold-2); border-color: var(--gold); }
+  .bgx-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .bgx-section-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .bgx-section-h h2 { margin: 0; font-size: 17px; font-weight: 500; }
+  .bgx-section-h p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; max-width: 80ch; }
+  .bgx-foot { color: var(--muted); font-size: 12px; line-height: 1.8; border-top: 1px solid var(--line); padding-top: 16px; }
+  .bgx-foot summary { cursor: pointer; color: var(--gold); }
+  .bgx-foot ul { margin: 8px 0 0; padding-inline-start: 1.2em; max-width: 80ch; }
+  .bgx .dash-skeleton { min-height: 1em; }
+  @media (prefers-reduced-motion: no-preference) {
+    .bgx-fstep .fill, .bgx-bar .fill { transition: width var(--cds-dur-slow) var(--cds-ease-out); }
+  }
+</style>
+
+<div class="bgx" lang="ar" dir="rtl">
+  <header class="bgx-top" id="overview-head">
+    <div class="bgx-brand">
+      <div class="bgx-mark">
+        <div class="seal" aria-hidden="true">BG</div>
+        <div><div class="name">Brand Growth</div><h1>لوحة متابعة الحملات</h1></div>
+      </div>
+      <div class="bgx-asof"><span class="dot" aria-hidden="true"></span>آخر تحديث للبيانات: <b data-draw="asof" data-source="kpis" data-field="asof" data-row="0">—</b></div>
+    </div>
+    <p class="bgx-take" data-read lang="ar">اتبعت لـ <b data-draw="t-contacted" data-source="kpis" data-field="contacted" data-row="0">—</b> براند، فتح الإيميل منهم <b data-draw="t-opened" data-source="kpis" data-field="opened" data-row="0">—</b>، وردّ <b data-draw="t-replied" data-source="kpis" data-field="replied" data-row="0">—</b>. فيه <b data-draw="t-hot" data-source="kpis" data-field="hot" data-row="0">—</b> براند بيفتحوا الإيميل كتير ومحتاجين متابعة دلوقتي.</p>
+    <nav class="bgx-tabs" role="tablist" aria-label="أقسام اللوحة">
+      <button class="bgx-tab" role="tab" id="tab-overview" data-tab="overview" aria-selected="true">نظرة عامة</button>
+      <button class="bgx-tab" role="tab" id="tab-hot" data-tab="hot" aria-selected="false">فرص ساخنة<span class="badge" data-draw="badge-hot" data-source="kpis" data-field="hot" data-row="0">—</span></button>
+      <button class="bgx-tab" role="tab" id="tab-tasks" data-tab="tasks" aria-selected="false">مهام التيم<span class="badge" data-draw="badge-tasks" data-source="tasks">—</span></button>
+      <button class="bgx-tab" role="tab" id="tab-replies" data-tab="replies" aria-selected="false">الردود<span class="badge" data-draw="badge-replies" data-source="kpis" data-field="replied" data-row="0">—</span></button>
+      <button class="bgx-tab" role="tab" id="tab-brands" data-tab="brands" aria-selected="false">كل البراندات</button>
+    </nav>
+  </header>
+
+  <div class="bgx-body">
+    <!-- ============ Overview ============ -->
+    <section class="bgx-page" id="overview" data-page="overview">
+      <div class="bgx-kpis" id="kpis">
+        <div class="bgx-kpi lead" id="kpi-contacted"><span class="lbl">براندات اتبعتلها</span><span class="num" data-draw="k-contacted" data-source="kpis" data-field="contacted" data-row="0">—</span><span class="sub"><span data-draw="k-week" data-source="kpis" data-field="new_7d" data-row="0">—</span> جديد آخر 7 أيام <span class="chg" data-draw="k-week-chg" data-source="kpis" data-field="new_7d_change" data-row="0">—</span></span></div>
+        <div class="bgx-kpi" id="kpi-opened"><span class="lbl">فتحوا الإيميل</span><span class="num" data-draw="k-open-rate" data-source="kpis" data-field="open_rate" data-row="0">—</span><span class="sub"><span data-draw="k-opened" data-source="kpis" data-field="opened" data-row="0">—</span> براند فتح مرة على الأقل</span></div>
+        <div class="bgx-kpi lead" id="kpi-replied"><span class="lbl">نسبة الرد</span><span class="num" data-draw="k-reply-rate" data-source="kpis" data-field="reply_rate" data-row="0">—</span><span class="sub"><span data-draw="k-replied" data-source="kpis" data-field="replied" data-row="0">—</span> براند ردّ</span></div>
+        <div class="bgx-kpi" id="kpi-seq"><span class="lbl">لسه في السلسلة</span><span class="num" data-draw="k-seq" data-source="kpis" data-field="in_seq" data-row="0">—</span><span class="sub">بين الإيميل 1 و4</span></div>
+        <div class="bgx-kpi" id="kpi-case"><span class="lbl">قصة النجاح اتبعتت</span><span class="num" data-draw="k-case" data-source="kpis" data-field="case_sent" data-row="0">—</span><span class="sub"><span data-draw="k-case-left" data-source="kpis" data-field="case_left" data-row="0">—</span> لسه في الدور</span></div>
+        <div class="bgx-kpi" id="kpi-bounce"><span class="lbl">نسبة الإيميلات المرتدة</span><span class="num" data-draw="k-bounce-rate" data-source="kpis" data-field="bounce_rate" data-row="0">—</span><span class="sub"><span data-draw="k-bounced" data-source="kpis" data-field="bounced" data-row="0">—</span> إيميل ارتد</span></div>
+      </div>
+
+      <div class="bgx-grid2">
+        <div class="bgx-card" id="funnel-card">
+          <h2>من الإرسال للرد</h2>
+          <p class="hint">كل خطوة نسبتها من البراندات اللي اتبعتلها.</p>
+          <div class="bgx-funnel" data-draw="funnel" data-source="funnel"></div>
+        </div>
+        <div class="bgx-card" id="stages-card">
+          <h2>البراندات حسب الحالة</h2>
+          <p class="hint">كل براند في الشيت في مرحلة واحدة دلوقتي.</p>
+          <div class="bgx-bars" data-draw="stages" data-source="stages"></div>
+        </div>
+      </div>
+
+      <div class="bgx-card" id="daily-card">
+        <h2>الإرسال يوم بيوم، آخر 30 يوم</h2>
+        <p class="hint">أول إيميل لكل براند جديد، ورسايل قصة النجاح. المتابعات مش محسوبة، لأن الشيت بيحفظ آخر إيميل بس لكل براند.</p>
+        <div class="bgx-legend"><span><i style="background:#d4ad6a"></i>براندات جديدة</span><span><i style="background:#8c6d3f"></i>قصة النجاح</span></div>
+        <div class="bgx-chart" id="daily-chart" data-draw="daily" data-source="daily"></div>
+      </div>
+
+      <div class="bgx-grid2">
+        <div class="bgx-card" id="senders-card">
+          <h2>أداء إيميلات الإرسال</h2>
+          <p class="hint">نسبة الرد لكل إيميل من اللي بيبعتوا.</p>
+          <div class="bgx-bars" data-draw="senders" data-source="senders"></div>
+        </div>
+        <div class="bgx-card" id="countries-card">
+          <h2>نسبة الرد حسب البلد</h2>
+          <p class="hint">البلاد اللي اتبعتلها 10 براندات أو أكتر.</p>
+          <div class="bgx-bars" data-draw="countries" data-source="countries"></div>
+        </div>
+      </div>
+
+      <div class="bgx-card" id="steps-card">
+        <h2>البراندات ردّت بعد أنهي إيميل</h2>
+        <p class="hint">بيوضح الإيميل اللي بيجيب ردود أكتر في السلسلة.</p>
+        <div class="bgx-bars" data-draw="steps" data-source="steps"></div>
+      </div>
+    </section>
+
+    <!-- ============ Hot ============ -->
+    <section class="bgx-page" id="hot" data-page="hot" hidden>
+      <div class="bgx-section-h"><div><h2>فرص ساخنة</h2><p>براندات فتحت الإيميل 5 مرات أو أكتر، آخر فتح كان في آخر 14 يوم، ولسه ماردّتش. ابدأ بيهم في رسايل الدايركت. الفتح ممكن يكون تحميل أوتوماتيك للصورة، فهو إشارة مش تأكيد.</p></div></div>
+      <div class="bgx-tablewrap">
+        <table class="bgx-table" data-source="hot" data-row-key="row">
+          <thead><tr><th data-field="brand">البراند</th><th data-field="opens">مرات الفتح</th><th data-field="last_open">آخر فتح</th><th data-field="stage">الحالة</th><th data-field="sender">اتبعت من</th><th data-field="row">الصف</th></tr></thead>
+          <tbody data-draw="hot-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ Tasks ============ -->
+    <section class="bgx-page" id="tasks" data-page="tasks" hidden>
+      <div class="bgx-section-h"><div><h2>مهام التيم</h2><p>كل مهمة فيها رقم الصف في شيت Claude System. بعد ما المهمة تخلص في الشيت، هتختفي من هنا مع التحديث الجاي.</p></div></div>
+      <div class="bgx-chips" data-draw="task-chips" data-source="tasks"></div>
+      <div class="bgx-tablewrap">
+        <table class="bgx-table" data-source="tasks" data-row-key="key">
+          <thead><tr><th data-field="task">المهمة</th><th data-field="brand">البراند</th><th data-field="row">الصف</th><th data-field="detail">المطلوب</th><th data-field="instagram">انستجرام</th></tr></thead>
+          <tbody data-draw="tasks-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ Replies ============ -->
+    <section class="bgx-page" id="replies" data-page="replies" hidden>
+      <div class="bgx-section-h"><div><h2>الردود</h2><p>كل البراندات اللي ردّت. التصنيف بيعمله السكربت أوتوماتيك، فاقرا الرد نفسه قبل ما تتصرف.</p></div></div>
+      <div class="bgx-tablewrap">
+        <table class="bgx-table" data-source="replies" data-row-key="row">
+          <thead><tr><th data-field="brand">البراند</th><th data-field="status_label">التصنيف</th><th data-field="reply">الرد</th><th data-field="sender">اتبعت من</th><th data-field="row">الصف</th></tr></thead>
+          <tbody data-draw="replies-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ Brands ============ -->
+    <section class="bgx-page" id="brands" data-page="brands" hidden>
+      <div class="bgx-section-h"><div><h2>كل البراندات</h2><p>دوّر بالاسم أو الإيميل أو انستجرام، أو فلتر بالحالة.</p></div></div>
+      <div class="bgx-toolbar">
+        <input class="bgx-input" id="brand-search" type="search" placeholder="دوّر باسم البراند أو الإيميل أو انستجرام" aria-label="بحث">
+        <select class="bgx-select" id="stage-filter" data-draw="stage-filter" aria-label="الحالة" data-source="stages"></select>
+        <span class="bgx-count" data-draw="brand-count" data-source="leads">—</span>
+      </div>
+      <div class="bgx-tablewrap">
+        <table class="bgx-table" data-source="leads" data-row-key="row">
+          <thead><tr><th data-field="row">الصف</th><th data-field="brand">البراند</th><th data-field="stage">الحالة</th><th data-field="status">آخر خطوة</th><th data-field="first_email">أول إيميل</th><th data-field="opens">فتح</th><th data-field="sender">من</th><th data-field="country">البلد</th><th data-field="case_study">قصة النجاح</th></tr></thead>
+          <tbody data-draw="brands-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <details class="bgx-foot" id="notes">
+      <summary>معنى الأرقام</summary>
+      <ul>
+        <li><b>اتبعتلها:</b> أي براند وصله أول إيميل.</li>
+        <li><b>فتحوا الإيميل:</b> صورة التتبع اتحمّلت مرة على الأقل. الإيميل الأول مفيهوش تتبع، وجيميل وآيفون أحيانًا بيحمّلوا الصورة لوحدهم، وفتحك إنت للمحادثة بيتحسب كمان.</li>
+        <li><b>ردّوا:</b> الحالة رد، أو طلب فيديو، أو اتبعتله الفيديو، أو مش مهتم.</li>
+        <li><b>التغيير في الكارت الأول:</b> مقارنة آخر 7 أيام بالـ 7 أيام اللي قبلها.</li>
+        <li><b>التحديث:</b> الأرقام بتتحدث من الشيت كل يوم الساعة 11:17 بالليل بتوقيت السعودية.</li>
+      </ul>
+    </details>
+  </div>
+</div>
+
+<script>
+  window.BG = {
+    C: { gold: '#d4ad6a', gold2: '#f0cf93', bronze: '#8c6d3f', sand: '#5d4a2c', ok: '#7cc79b', warn: '#e6b555', bad: '#e57f6e' },
+    fmtDate(s) { if (!s) return ''; return d3.utcFormat('%-d/%-m')(new Date(s + 'T00:00:00Z')); },
+    stageClass(s) { return s === 'رد' ? 'ok' : (s === 'ارتد' || s === 'خطأ في الإيميل') ? 'bad' : (s === 'ناقصه إيميل' || s === 'مستني الإرسال') ? 'warn' : s === 'في السلسلة' ? 'gold' : ''; },
+    igHref(h) { const m = String(h || '').match(/^@?([A-Za-z0-9._]{1,30})$/); return m ? 'https://www.instagram.com/' + m[1] + '/' : ''; },
+    tab: 'overview',
+    taskFilter: '',
+  };
+
+  // ---------- calculations ----------
+  dash.calc('kpis', {
+    title: 'الأرقام الرئيسية',
+    description: 'عدد البراندات في كل حالة ونسب الفتح والرد، محسوبة من صفوف الشيت.',
+    inputs: ['leads'],
+    fn: (leads) => {
+      let asof = '';
+      leads.forEach((r) => { [r.last_sent, r.first_email, r.case_study, r.last_open].forEach((v) => { if (v && v > asof) asof = v; }); });
+      const day = (s) => Date.parse(s + 'T00:00:00Z');
+      const ago = (s) => asof && s ? (day(asof) - day(s)) / 86400000 : 9999;
+      const replySet = ['REPLIED', 'WANTS_VIDEO', 'VIDEO_SENT', 'NOT_INTERESTED'];
+      const sent = leads.filter((r) => r.first_email);
+      const contacted = sent.length;
+      const opened = sent.filter((r) => r.opens > 0).length;
+      const replied = leads.filter((r) => replySet.includes(r.status)).length;
+      const bounced = leads.filter((r) => r.status === 'BOUNCED').length;
+      const in_seq = leads.filter((r) => /^SENT_[123]$/.test(r.status)).length;
+      const case_sent = leads.filter((r) => r.case_study).length;
+      const case_left = leads.filter((r) => !r.case_study && r.first_email && r.status && !/^(BOUNCED|NOT_INTERESTED|ERROR|SENT_[123])$/.test(r.status)).length;
+      const new_7d = sent.filter((r) => ago(r.first_email) < 7).length;
+      const prev_7d = sent.filter((r) => ago(r.first_email) >= 7 && ago(r.first_email) < 14).length;
+      const hot = leads.filter((r) => !replySet.includes(r.status) && r.status !== 'BOUNCED' && r.opens >= 5 && ago(r.last_open) <= 14).length;
+      return [{ asof, contacted, opened, replied, bounced, in_seq, case_sent, case_left, new_7d, prev_7d, hot,
+        new_7d_change: prev_7d ? (new_7d - prev_7d) / prev_7d : null,
+        open_rate: contacted ? opened / contacted : 0, reply_rate: contacted ? replied / contacted : 0, bounce_rate: contacted ? bounced / contacted : 0 }];
+    },
+  });
+
+  dash.calc('funnel', {
+    title: 'من الإرسال للرد',
+    description: 'عدد البراندات في كل خطوة: اتبعتلها، فتحت، فتحت 3 مرات أو أكتر، ردّت.',
+    inputs: ['leads'],
+    fn: (leads) => {
+      const sent = leads.filter((r) => r.first_email);
+      const replySet = ['REPLIED', 'WANTS_VIDEO', 'VIDEO_SENT', 'NOT_INTERESTED'];
+      const steps = [
+        ['اتبعتلها', sent.length],
+        ['فتحت الإيميل', sent.filter((r) => r.opens > 0).length],
+        ['فتحت 3 مرات+', sent.filter((r) => r.opens >= 3).length],
+        ['ردّت', sent.filter((r) => replySet.includes(r.status)).length],
+      ];
+      return steps.map(([step, n]) => ({ step, n, share: sent.length ? n / sent.length : 0 }));
+    },
+  });
+
+  dash.calc('stages', {
+    title: 'البراندات حسب الحالة',
+    description: 'عدد البراندات في كل مرحلة.',
+    inputs: ['leads'],
+    fn: (leads) => {
+      const order = ['في السلسلة', 'خلص السلسلة', 'رد', 'مستني الإرسال', 'ناقصه إيميل', 'ارتد', 'خطأ في الإيميل'];
+      const c = {};
+      leads.forEach((r) => { c[r.stage] = (c[r.stage] || 0) + 1; });
+      return order.filter((s) => c[s]).map((s) => ({ stage: s, n: c[s] }));
+    },
+  });
+
+  dash.calc('daily', {
+    title: 'الإرسال يوم بيوم',
+    description: 'عدد البراندات اللي وصلها أول إيميل، وعدد رسايل قصة النجاح، في كل يوم من آخر 30 يوم.',
+    inputs: ['leads'],
+    fn: (leads) => {
+      let asof = '';
+      leads.forEach((r) => { [r.last_sent, r.first_email, r.case_study].forEach((v) => { if (v && v > asof) asof = v; }); });
+      if (!asof) return [];
+      const end = Date.parse(asof + 'T00:00:00Z');
+      const out = [];
+      for (let i = 29; i >= 0; i--) out.push({ date: new Date(end - i * 86400000).toISOString().slice(0, 10), new: 0, case: 0 });
+      const idx = Object.fromEntries(out.map((o, i) => [o.date, i]));
+      leads.forEach((r) => {
+        if (r.first_email in idx) out[idx[r.first_email]].new++;
+        if (r.case_study in idx) out[idx[r.case_study]].case++;
+      });
+      return out;
+    },
+  });
+
+  dash.calc('senders', {
+    title: 'أداء إيميلات الإرسال',
+    description: 'لكل إيميل إرسال: عدد البراندات، واللي فتحوا، واللي ردّوا، واللي ارتدوا.',
+    inputs: ['leads'],
+    fn: (leads) => {
+      const replySet = ['REPLIED', 'WANTS_VIDEO', 'VIDEO_SENT', 'NOT_INTERESTED'];
+      const g = {};
+      leads.filter((r) => r.first_email && r.sender).forEach((r) => {
+        const k = r.sender; g[k] = g[k] || { sender: k, sent: 0, opened: 0, replied: 0, bounced: 0 };
+        g[k].sent++; if (r.opens > 0) g[k].opened++; if (replySet.includes(r.status)) g[k].replied++; if (r.status === 'BOUNCED') g[k].bounced++;
+      });
+      return Object.values(g).sort((a, b) => b.sent - a.sent).map((o) => ({ ...o, reply_rate: o.sent ? o.replied / o.sent : 0 }));
+    },
+  });
+
+  dash.calc('countries', {
+    title: 'نسبة الرد حسب البلد',
+    description: 'البلاد اللي اتبعتلها 10 براندات أو أكتر، ونسبة الرد في كل بلد.',
+    inputs: ['leads'],
+    fn: (leads) => {
+      const replySet = ['REPLIED', 'WANTS_VIDEO', 'VIDEO_SENT', 'NOT_INTERESTED'];
+      const g = {};
+      leads.filter((r) => r.first_email).forEach((r) => {
+        const k = (r.country || '—').toUpperCase().slice(0, 3); g[k] = g[k] || { country: k, sent: 0, replied: 0 };
+        g[k].sent++; if (replySet.includes(r.status)) g[k].replied++;
+      });
+      return Object.values(g).filter((o) => o.sent >= 10).map((o) => ({ ...o, reply_rate: o.replied / o.sent })).sort((a, b) => b.reply_rate - a.reply_rate || b.sent - a.sent);
+    },
+  });
+
+  dash.calc('steps', {
+    title: 'الرد بعد أنهي إيميل',
+    description: 'عدد البراندات اللي ردّت بعد كل إيميل في السلسلة (من عمود reply_after)، من غير الإيميلات المرتدة.',
+    inputs: ['leads'],
+    fn: (leads) => {
+      const names = { '1': 'بعد الإيميل 1', '2': 'بعد الإيميل 2', '3': 'بعد الإيميل 3', '4': 'بعد الإيميل 4' };
+      const c = { '1': 0, '2': 0, '3': 0, '4': 0 };
+      const replySet = ['REPLIED', 'WANTS_VIDEO', 'VIDEO_SENT', 'NOT_INTERESTED'];
+      leads.forEach((r) => { if (replySet.includes(r.status) && r.reply_after in c) c[r.reply_after]++; });
+      return Object.keys(c).map((k) => ({ step: names[k], n: c[k] }));
+    },
+  });
+
+  dash.calc('hot', {
+    title: 'فرص ساخنة',
+    description: 'براندات فتحت الإيميل 5 مرات أو أكتر، وآخر فتح في آخر 14 يوم، ومن غير رد.',
+    inputs: ['leads'],
+    fn: (leads) => {
+      let asof = '';
+      leads.forEach((r) => { [r.last_sent, r.first_email, r.case_study, r.last_open].forEach((v) => { if (v && v > asof) asof = v; }); });
+      const day = (s) => Date.parse(s + 'T00:00:00Z');
+      const replySet = ['REPLIED', 'WANTS_VIDEO', 'VIDEO_SENT', 'NOT_INTERESTED'];
+      return leads
+        .filter((r) => !replySet.includes(r.status) && r.status !== 'BOUNCED' && r.opens >= 5 && r.last_open && (day(asof) - day(r.last_open)) / 86400000 <= 14)
+        .sort((a, b) => b.last_open.localeCompare(a.last_open) || b.opens - a.opens)
+        .map((r) => ({ row: r.row, brand: r.brand, opens: r.opens, last_open: r.last_open, stage: r.stage, sender: r.sender, instagram: r.instagram }));
+    },
+  });
+
+  dash.calc('replies', {
+    title: 'الردود',
+    description: 'البراندات اللي ردّت، مع تصنيف السكربت ونص الرد.',
+    inputs: ['leads'],
+    fn: (leads) => {
+      const label = { REPLIED: 'رد', WANTS_VIDEO: 'طلب فيديو', VIDEO_SENT: 'اتبعتله الفيديو', NOT_INTERESTED: 'مش مهتم' };
+      return leads.filter((r) => label[r.status]).sort((a, b) => b.row - a.row)
+        .map((r) => ({ row: r.row, brand: r.brand, status_label: label[r.status], reply: r.reply, sender: r.sender, instagram: r.instagram }));
+    },
+  });
+
+  dash.calc('tasks', {
+    title: 'مهام التيم',
+    description: 'حاجات محتاجة حد يعملها في الشيت أو على انستجرام.',
+    inputs: ['leads'],
+    fn: (leads) => {
+      const replySet = ['REPLIED', 'WANTS_VIDEO', 'VIDEO_SENT', 'NOT_INTERESTED'];
+      const out = [];
+      const add = (r, task, detail) => out.push({ key: task + '-' + r.row, task, brand: r.brand, row: r.row, detail, instagram: r.instagram });
+      leads.forEach((r) => {
+        const replied = replySet.includes(r.status);
+        if (r.stage === 'ناقصه إيميل') add(r, 'اكتب الإيميل', 'دوّر على إيميل البراند واكتبه في عمود email');
+        else if (r.stage === 'مستني الإرسال' && r.approved !== 'YES') add(r, 'اكتب YES', 'راجع البراند واكتب YES في عمود approved');
+        if (r.stage === 'خطأ في الإيميل') add(r, 'صلّح الإيميل', r.error || 'الإيميل فيه مشكلة');
+        if (r.status === 'BOUNCED') add(r, 'إيميل ارتد', 'دوّر على إيميل تاني، أو ابعت رسالة دايركت');
+        if (r.status === 'WANTS_VIDEO' && r.video_link !== 'YES') add(r, 'سجّل الفيديو', 'اقرا الرد الأول، وبعدها حط لينك الفيديو في video_link');
+        if (!replied && r.status !== 'BOUNCED' && r.opens >= 5 && r.dm_ready === 'YES' && r.dm_sent !== 'YES') add(r, 'ابعت دايركت', 'فتح الإيميل ' + r.opens + ' مرة. النص في عمود dm، وبعدها اكتب YES في dm_sent');
+      });
+      const order = ['اكتب YES', 'ابعت دايركت', 'سجّل الفيديو', 'اكتب الإيميل', 'صلّح الإيميل', 'إيميل ارتد'];
+      return out.sort((a, b) => (order.indexOf(a.task) - order.indexOf(b.task)) || (b.row - a.row));
+    },
+  });
+
+  // ---------- tabs ----------
+  const showTab = (name) => {
+    window.BG.tab = name;
+    document.querySelectorAll('[data-page]').forEach((s) => { s.hidden = s.getAttribute('data-page') !== name; });
+    document.querySelectorAll('.bgx-tab').forEach((b) => b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === name)));
+    dash.setLink(name);
+  };
+  document.querySelectorAll('.bgx-tab').forEach((b) => b.addEventListener('click', () => showTab(b.getAttribute('data-tab'))));
+  const startTab = (location.hash || '').slice(1);
+  if (['overview', 'hot', 'tasks', 'replies', 'brands'].includes(startTab)) showTab(startTab);
+
+  // ---------- helpers ----------
+  const fmtN = d3.format(',');
+  const fmtP = d3.format('.1%');
+  const C = window.BG.C;
+  const one = (id) => { const d = dash.data(id); return d.status === 'ok' && d.data && d.data[0] ? d.data[0] : null; };
+  const kpi = (name, field, f) => dash.draw(name, (el) => {
+    const k = dash.data('kpis');
+    el.classList.toggle('dash-skeleton', k.status === 'loading');
+    const r = one('kpis');
+    el.textContent = r && r[field] != null ? f(r[field]) : '—';
+  });
+  const msgRow = (tbody, cols, text, cls) => {
+    const tr = document.createElement('tr'); const td = document.createElement('td');
+    td.colSpan = cols; td.className = cls || 'empty'; td.textContent = text; tr.appendChild(td); tbody.replaceChildren(tr);
+  };
+  const cell = (tr, text, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text == null ? '' : String(text); tr.appendChild(td); return td; };
+  const brandCell = (tr, brand, ig) => {
+    const td = document.createElement('td'); const href = window.BG.igHref(ig);
+    if (href) { const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = brand; td.appendChild(a); }
+    else td.textContent = brand;
+    tr.appendChild(td); return td;
+  };
+  const igCell = (tr, h) => {
+    const td = document.createElement('td'); const href = window.BG.igHref(h);
+    if (href) { const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.dir = 'ltr'; a.textContent = h; td.appendChild(a); }
+    else td.textContent = h || '';
+    tr.appendChild(td);
+  };
+  const pillCell = (tr, s, cls) => { const td = document.createElement('td'); const sp = document.createElement('span'); sp.className = 'bgx-pill ' + (cls != null ? cls : window.BG.stageClass(s)); sp.textContent = s; td.appendChild(sp); tr.appendChild(td); };
+  const errBox = (el, text) => { const d = document.createElement('div'); d.style.color = C.bad; d.textContent = text; el.replaceChildren(d); };
+
+  // ---------- header + KPIs ----------
+  kpi('asof', 'asof', (v) => v ? d3.utcFormat('%-d/%-m/%Y')(new Date(v + 'T00:00:00Z')) : '—');
+  kpi('t-contacted', 'contacted', fmtN); kpi('t-opened', 'opened', fmtN); kpi('t-replied', 'replied', fmtN); kpi('t-hot', 'hot', fmtN);
+  kpi('badge-hot', 'hot', fmtN); kpi('badge-replies', 'replied', fmtN);
+  kpi('k-contacted', 'contacted', fmtN); kpi('k-week', 'new_7d', fmtN);
+  kpi('k-open-rate', 'open_rate', fmtP); kpi('k-opened', 'opened', fmtN);
+  kpi('k-reply-rate', 'reply_rate', fmtP); kpi('k-replied', 'replied', fmtN);
+  kpi('k-seq', 'in_seq', fmtN); kpi('k-case', 'case_sent', fmtN); kpi('k-case-left', 'case_left', fmtN);
+  kpi('k-bounce-rate', 'bounce_rate', fmtP); kpi('k-bounced', 'bounced', fmtN);
+  dash.draw('k-week-chg', (el) => {
+    const r = one('kpis');
+    if (!r || r.new_7d_change == null) { el.textContent = ''; el.className = 'chg'; return; }
+    const v = r.new_7d_change;
+    el.textContent = (v >= 0 ? '▲ ' : '▼ ') + d3.format('.0%')(Math.abs(v));
+    el.className = 'chg ' + (v >= 0 ? 'up' : 'down');
+  });
+  dash.draw('badge-tasks', (el) => { const t = dash.data('tasks'); el.textContent = t.status === 'ok' ? fmtN(t.data.length) : '—'; });
+
+  // ---------- funnel ----------
+  dash.draw('funnel', (el) => {
+    const f = dash.data('funnel');
+    el.classList.toggle('dash-skeleton', f.status === 'loading');
+    if (f.status === 'error') return errBox(el, 'الرسم ما اتحملش.');
+    if (f.status !== 'ok') { el.textContent = ''; return; }
+    el.replaceChildren(...f.data.map((d) => {
+      const row = document.createElement('div'); row.className = 'bgx-fstep';
+      const lbl = document.createElement('span'); lbl.className = 'lbl'; lbl.textContent = d.step;
+      const track = document.createElement('div'); track.className = 'track';
+      const fill = document.createElement('div'); fill.className = 'fill'; fill.style.width = Math.max(d.share * 100, 1) + '%';
+      if (d.share >= 0.12) {
+        const n = document.createElement('span'); n.textContent = fmtN(d.n);
+        n.dataset.source = 'funnel'; n.dataset.field = 'n'; n.dataset.where = 'step=' + encodeURIComponent(d.step);
+        fill.appendChild(n);
+      }
+      track.appendChild(fill);
+      const pct = document.createElement('span'); pct.className = 'pct';
+      pct.textContent = fmtP(d.share);
+      if (d.share < 0.12) lbl.textContent = d.step + ' · ' + fmtN(d.n);
+      pct.dataset.source = 'funnel'; pct.dataset.field = 'share'; pct.dataset.where = 'step=' + encodeURIComponent(d.step);
+      row.append(lbl, track, pct); return row;
+    }));
+  });
+
+  // ---------- generic horizontal bars ----------
+  const bars = (el, rows, opt) => {
+    const max = d3.max(rows, opt.value) || 1;
+    el.replaceChildren(...rows.map((d) => {
+      const row = document.createElement('div'); row.className = 'bgx-bar';
+      const lbl = document.createElement('span'); lbl.textContent = opt.label(d);
+      const track = document.createElement('div'); track.className = 'track';
+      const fill = document.createElement('div'); fill.className = 'fill'; fill.style.width = (opt.value(d) / max * 100) + '%'; fill.style.background = opt.color(d);
+      track.appendChild(fill);
+      const val = document.createElement('span'); val.className = 'val';
+      const b = document.createElement('b'); b.textContent = opt.main(d);
+      if (opt.mark) { b.dataset.source = opt.mark.source; b.dataset.field = opt.mark.field; b.dataset.where = opt.mark.where(d); }
+      val.appendChild(b);
+      if (opt.extra) val.appendChild(document.createTextNode(' ' + opt.extra(d)));
+      row.append(lbl, track, val); return row;
+    }));
+  };
+  dash.draw('stages', (el) => {
+    const s = dash.data('stages');
+    el.classList.toggle('dash-skeleton', s.status === 'loading');
+    if (s.status === 'error') return errBox(el, 'الحالات ما اتحملتش.');
+    if (s.status !== 'ok') { el.textContent = ''; return; }
+    const col = (st) => { const c = window.BG.stageClass(st); return c === 'ok' ? C.ok : c === 'bad' ? C.bad : c === 'warn' ? C.warn : c === 'gold' ? C.gold : C.bronze; };
+    bars(el, s.data, { label: (d) => d.stage, value: (d) => d.n, color: (d) => col(d.stage), main: (d) => fmtN(d.n),
+      mark: { source: 'stages', field: 'n', where: (d) => 'stage=' + encodeURIComponent(d.stage) } });
+  });
+  dash.draw('senders', (el) => {
+    const s = dash.data('senders');
+    el.classList.toggle('dash-skeleton', s.status === 'loading');
+    if (s.status === 'error') return errBox(el, 'البيانات ما اتحملتش.');
+    if (s.status !== 'ok') { el.textContent = ''; return; }
+    bars(el, s.data, { label: (d) => d.sender + '@', value: (d) => d.reply_rate, color: () => C.gold, main: (d) => fmtP(d.reply_rate),
+      extra: (d) => 'من ' + fmtN(d.sent), mark: { source: 'senders', field: 'reply_rate', where: (d) => 'sender=' + encodeURIComponent(d.sender) } });
+  });
+  dash.draw('countries', (el) => {
+    const s = dash.data('countries');
+    el.classList.toggle('dash-skeleton', s.status === 'loading');
+    if (s.status === 'error') return errBox(el, 'البيانات ما اتحملتش.');
+    if (s.status !== 'ok') { el.textContent = ''; return; }
+    const names = { SA: 'السعودية', QA: 'قطر', KW: 'الكويت', AE: 'الإمارات', BH: 'البحرين', OM: 'عمان', EG: 'مصر' };
+    bars(el, s.data, { label: (d) => names[d.country] || d.country, value: (d) => d.reply_rate, color: () => C.gold2, main: (d) => fmtP(d.reply_rate),
+      extra: (d) => 'من ' + fmtN(d.sent), mark: { source: 'countries', field: 'reply_rate', where: (d) => 'country=' + encodeURIComponent(d.country) } });
+  });
+  dash.draw('steps', (el) => {
+    const s = dash.data('steps');
+    el.classList.toggle('dash-skeleton', s.status === 'loading');
+    if (s.status === 'error') return errBox(el, 'البيانات ما اتحملتش.');
+    if (s.status !== 'ok') { el.textContent = ''; return; }
+    bars(el, s.data, { label: (d) => d.step, value: (d) => d.n, color: () => C.bronze, main: (d) => fmtN(d.n), extra: () => 'رد',
+      mark: { source: 'steps', field: 'n', where: (d) => 'step=' + encodeURIComponent(d.step) } });
+  });
+
+  // ---------- daily chart ----------
+  dash.draw('daily', (el) => {
+    const q = dash.data('daily');
+    el.classList.toggle('dash-skeleton', q.status === 'loading');
+    if (q.status === 'error') return errBox(el, 'الرسم ما اتحملش.');
+    if (q.status !== 'ok' || !q.data.length) { el.textContent = ''; return; }
+    const data = q.data;
+    const W = el.clientWidth || 640, H = 230, m = { t: 14, r: 6, b: 26, l: 28 };
+    const x = d3.scaleBand().domain(data.map((d) => d.date)).range([W - m.r, m.l]).paddingInner(0.28);
+    const x2 = d3.scaleBand().domain(['new', 'case']).range([0, x.bandwidth()]).padding(0.06);
+    const ymax = d3.max(data, (d) => Math.max(d.new, d.case)) || 1;
+    const y = d3.scaleLinear().domain([0, ymax]).nice().range([H - m.b, m.t]);
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'عدد البراندات الجديدة ورسايل قصة النجاح في كل يوم من آخر 30 يوم');
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('d')).tickSize(0)).call((g) => g.select('.domain').remove());
+    const every = W < 520 ? 7 : 3;
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).tickValues(data.map((d) => d.date).filter((d, i) => (data.length - 1 - i) % every === 0)).tickFormat((d) => window.BG.fmtDate(d)).tickSize(0).tickPadding(8))
+      .call((g) => g.select('.domain').remove());
+    const keys = [{ k: 'new', c: C.gold }, { k: 'case', c: C.bronze }];
+    svg.append('g').selectAll('g').data(data).join('g').attr('transform', (d) => `translate(${x(d.date)},0)`)
+      .selectAll('rect').data((d) => keys.map((s) => ({ d, s }))).join('rect')
+      .attr('x', (o) => x2(o.s.k)).attr('width', x2.bandwidth())
+      .attr('y', (o) => y(o.d[o.s.k])).attr('height', (o) => y(0) - y(o.d[o.s.k]))
+      .attr('rx', 2).style('fill', (o) => o.s.c);
+    const tip = document.createElement('div'); tip.className = 'bgx-tip'; tip.hidden = true;
+    svg.append('g').selectAll('rect').data(data).join('rect')
+      .attr('x', (d) => x(d.date) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.b - m.t)
+      .style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, d) => {
+        tip.hidden = false;
+        tip.replaceChildren(document.createTextNode(window.BG.fmtDate(d.date) + ' · براندات جديدة '), Object.assign(document.createElement('b'), { textContent: d.new }),
+          document.createTextNode(' · قصة النجاح '), Object.assign(document.createElement('b'), { textContent: d.case }));
+        const box = el.getBoundingClientRect(); const tw = tip.offsetWidth;
+        tip.style.left = Math.max(0, Math.min(box.width - tw, ev.clientX - box.left - tw / 2)) + 'px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; });
+    el.replaceChildren(svg.node(), tip);
+  });
+
+  // ---------- hot ----------
+  dash.draw('hot-body', (tbody) => {
+    const h = dash.data('hot');
+    if (h.status === 'error') return msgRow(tbody, 6, 'القايمة ما اتحملتش.', 'err');
+    if (h.status !== 'ok') return msgRow(tbody, 6, 'بيتحمل…');
+    if (!h.data.length) return msgRow(tbody, 6, 'مفيش براندات بالشروط دي دلوقتي.');
+    tbody.replaceChildren(...h.data.map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = String(r.row);
+      brandCell(tr, r.brand, r.instagram);
+      const td = cell(tr, fmtN(r.opens), 'num');
+      const heat = document.createElement('span'); heat.className = 'bgx-heat'; heat.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < 5; i++) { const b = document.createElement('i'); if (r.opens >= 5 + i * 5) b.className = 'on'; heat.appendChild(b); }
+      td.appendChild(heat);
+      cell(tr, window.BG.fmtDate(r.last_open), 'num'); pillCell(tr, r.stage); cell(tr, r.sender, 'muted'); cell(tr, r.row, 'num');
+      return tr;
+    }));
+  });
+
+  // ---------- tasks ----------
+  dash.draw('task-chips', (el) => {
+    const t = dash.data('tasks');
+    if (t.status !== 'ok') { el.textContent = ''; return; }
+    const counts = Array.from(d3.rollup(t.data, (v) => v.length, (r) => r.task));
+    if (window.BG.taskFilter && !counts.some(([k]) => k === window.BG.taskFilter)) window.BG.taskFilter = '';
+    const mk = (label, val) => {
+      const b = document.createElement('button'); b.className = 'bgx-chip'; b.type = 'button'; b.textContent = label;
+      b.setAttribute('aria-pressed', String(window.BG.taskFilter === val));
+      b.onclick = () => { window.BG.taskFilter = val; dash.draw('task-chips'); dash.draw('tasks-body'); };
+      return b;
+    };
+    el.replaceChildren(mk('الكل · ' + fmtN(t.data.length), ''), ...counts.map(([k, n]) => mk(k + ' · ' + fmtN(n), k)));
+  });
+  dash.draw('tasks-body', (tbody) => {
+    const t = dash.data('tasks');
+    if (t.status === 'error') return msgRow(tbody, 5, 'المهام ما اتحملتش.', 'err');
+    if (t.status !== 'ok') return msgRow(tbody, 5, 'بيتحمل…');
+    const f = window.BG.taskFilter; const rows = t.data.filter((r) => !f || r.task === f);
+    if (!rows.length) return msgRow(tbody, 5, 'مفيش مهام دلوقتي.');
+    const cls = { 'اكتب YES': 'gold', 'ابعت دايركت': 'ok', 'سجّل الفيديو': 'warn', 'اكتب الإيميل': 'warn', 'صلّح الإيميل': 'bad', 'إيميل ارتد': 'bad' };
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.key);
+      pillCell(tr, r.task, cls[r.task] || ''); cell(tr, r.brand); cell(tr, r.row, 'num'); cell(tr, r.detail, 'muted'); igCell(tr, r.instagram);
+      return tr;
+    }));
+  });
+
+  // ---------- replies ----------
+  dash.draw('replies-body', (tbody) => {
+    const r0 = dash.data('replies');
+    if (r0.status === 'error') return msgRow(tbody, 5, 'الردود ما اتحملتش.', 'err');
+    if (r0.status !== 'ok') return msgRow(tbody, 5, 'بيتحمل…');
+    if (!r0.data.length) return msgRow(tbody, 5, 'مفيش ردود لسه.');
+    const cls = { 'مش مهتم': 'bad', 'طلب فيديو': 'warn', 'اتبعتله الفيديو': 'ok', 'رد': 'gold' };
+    tbody.replaceChildren(...r0.data.map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = String(r.row);
+      brandCell(tr, r.brand, r.instagram); pillCell(tr, r.status_label, cls[r.status_label] || '');
+      cell(tr, r.reply || '(نص الرد مش محفوظ في الشيت)', 'reply'); cell(tr, r.sender, 'muted'); cell(tr, r.row, 'num');
+      return tr;
+    }));
+  });
+
+  // ---------- all brands ----------
+  dash.draw('stage-filter', (sel) => {
+    const s = dash.data('stages');
+    const rows = s.status === 'ok' ? s.data : [];
+    const cur = sel.value;
+    sel.replaceChildren(new Option('كل الحالات', ''), ...rows.map((d) => new Option(d.stage + ' (' + d.n + ')', d.stage)));
+    sel.value = rows.some((d) => d.stage === cur) ? cur : '';
+    sel.onchange = () => { dash.draw('brands-body'); dash.draw('brand-count'); };
+  });
+  const brandFiltered = (rows) => {
+    const q = (document.getElementById('brand-search')?.value || '').trim().toLowerCase();
+    const st = document.getElementById('stage-filter')?.value || '';
+    return rows.filter((r) => (!st || r.stage === st) && (!q || (r.brand + ' ' + r.email + ' ' + r.instagram + ' ' + r.website).toLowerCase().includes(q)));
+  };
+  document.querySelectorAll('#brand-search').forEach((inp) => inp.addEventListener('input', () => { dash.draw('brands-body'); dash.draw('brand-count'); }));
+  dash.draw('brand-count', (el) => {
+    const l = dash.data('leads');
+    el.textContent = l.status === 'ok' ? fmtN(brandFiltered(l.data).length) + ' براند' : '—';
+  });
+  dash.draw('brands-body', (tbody) => {
+    const l = dash.data('leads');
+    if (l.status === 'error') return msgRow(tbody, 9, 'البراندات ما اتحملتش.', 'err');
+    if (l.status !== 'ok') return msgRow(tbody, 9, 'بيتحمل…');
+    const rows = brandFiltered(l.data).slice().sort((a, b) => b.row - a.row);
+    if (!rows.length) return msgRow(tbody, 9, 'مفيش براندات بالبحث ده.');
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = String(r.row);
+      cell(tr, r.row, 'num'); brandCell(tr, r.brand, r.instagram); pillCell(tr, r.stage);
+      cell(tr, r.status, 'muted'); cell(tr, window.BG.fmtDate(r.first_email), 'num'); cell(tr, fmtN(r.opens), 'num');
+      cell(tr, r.sender, 'muted'); cell(tr, r.country, 'muted'); cell(tr, window.BG.fmtDate(r.case_study), 'num');
+      return tr;
+    }));
+  });
+</script>

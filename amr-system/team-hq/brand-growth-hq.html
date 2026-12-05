@@ -1,0 +1,628 @@
+<title>Brand Growth HQ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: dark command center — header + tabs, one working view at a time, brand drawer on the side */
+  :root {
+    --ink: #0f0b05; --panel: #18120a; --panel-2: #20180d; --raise: #2a2011;
+    --line: rgba(212, 173, 106, 0.16); --line-2: rgba(212, 173, 106, 0.32);
+    --gold: #d4ad6a; --gold-2: #f0cf93; --bronze: #8c6d3f;
+    --text: #f4ecdc; --muted: #a8987c; --ok: #7cc79b; --warn: #e6b555; --bad: #e57f6e;
+    --sans: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+    color-scheme: dark;
+  }
+  body { background: var(--ink); color: var(--text); font-family: var(--sans); font-size: 14px; }
+  * { box-sizing: border-box; }
+  button { font: inherit; }
+  .wrap { direction: rtl; text-align: right; max-width: 1280px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
+  /* header */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .mark { display: flex; align-items: center; gap: 12px; }
+  .seal { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--gold); display: grid; place-items: center; color: var(--gold-2); font-family: var(--serif); letter-spacing: .04em; }
+  .mark small { display: block; font-size: 10px; letter-spacing: .32em; color: var(--gold); }
+  .mark h1 { margin: 2px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(20px, 3vw, 28px); }
+  .me { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 6px 4px 14px; font-size: 13px; color: var(--muted); }
+  .me img { width: 28px; height: 28px; border-radius: 50%; }
+  .me b { color: var(--text); font-weight: 500; }
+  .strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 18px; }
+  .stat { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+  .stat span { display: block; color: var(--muted); font-size: 11px; }
+  .stat b { display: block; font-family: var(--serif); font-weight: 400; font-size: 26px; color: var(--text); font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .stat.gold b { color: var(--gold-2); }
+  .stat em { font-style: normal; color: var(--muted); font-size: 11px; }
+  .tabs { display: flex; gap: 2px; margin-top: 18px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  .tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 10px 14px 12px; cursor: pointer; white-space: nowrap; font-size: 14px; }
+  .tab:hover { color: var(--text); }
+  .tab[aria-selected="true"] { color: var(--gold-2); border-bottom-color: var(--gold); }
+  .tab .n { display: inline-block; min-width: 20px; margin-inline-start: 6px; padding: 0 6px; border-radius: 999px; background: rgba(212,173,106,.15); color: var(--gold-2); font-size: 11px; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+  .tab:focus-visible, .btn:focus-visible, .chip:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .link:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .view { margin-top: 22px; display: flex; flex-direction: column; gap: 22px; }
+  .h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .h2 h2 { margin: 0; font-size: 17px; font-weight: 500; }
+  .h2 p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; max-width: 80ch; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card h3 { margin: 0; font-size: 14px; font-weight: 500; }
+  .card .hint { margin: -6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+  /* progress */
+  .prog { display: flex; align-items: center; gap: 12px; }
+  .prog .bar { flex: 1; height: 8px; border-radius: 4px; background: rgba(212,173,106,.1); overflow: hidden; }
+  .prog .bar i { display: block; height: 100%; background: linear-gradient(270deg, var(--gold), var(--bronze)); border-radius: 4px; }
+  .prog b { color: var(--gold-2); font-weight: 500; font-variant-numeric: tabular-nums; font-size: 13px; white-space: nowrap; }
+  /* task items */
+  .items { display: flex; flex-direction: column; gap: 8px; }
+  .item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .item.done { opacity: .55; }
+  .item.done .title { text-decoration: line-through; text-decoration-color: var(--muted); }
+  .check { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line-2); background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; }
+  .check[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); }
+  .check svg { width: 14px; height: 14px; }
+  .item .title { font-size: 14px; color: var(--text); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .item .why { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+  .item .acts { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .who { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+  .who img { width: 20px; height: 20px; border-radius: 50%; }
+  .btn { appearance: none; border: 1px solid var(--line-2); background: transparent; color: var(--gold-2); border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer; white-space: nowrap; }
+  .btn:hover { background: rgba(212,173,106,.08); }
+  .btn.solid { background: var(--gold); color: var(--ink); border-color: var(--gold); font-weight: 600; }
+  .btn.solid:hover { background: var(--gold-2); }
+  .btn.ghost { border-color: transparent; color: var(--muted); }
+  .btn[disabled] { opacity: .45; cursor: default; }
+  .link { appearance: none; background: none; border: 0; padding: 0; color: var(--gold-2); cursor: pointer; text-align: inherit; font-size: inherit; border-bottom: 1px dotted var(--line-2); }
+  a.ext { color: var(--gold-2); text-decoration: none; border-bottom: 1px dotted var(--line-2); }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; border: 1px solid var(--line-2); color: var(--muted); white-space: nowrap; }
+  .pill.ok { color: var(--ok); border-color: rgba(124,199,155,.45); background: rgba(124,199,155,.08); }
+  .pill.warn { color: var(--warn); border-color: rgba(230,181,85,.45); background: rgba(230,181,85,.08); }
+  .pill.bad { color: var(--bad); border-color: rgba(229,127,110,.45); background: rgba(229,127,110,.08); }
+  .pill.gold { color: var(--gold-2); background: rgba(212,173,106,.1); }
+  .empty { color: var(--muted); font-size: 13px; padding: 14px 4px; line-height: 1.7; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { appearance: none; border: 1px solid var(--line-2); background: transparent; color: var(--muted); border-radius: 999px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-variant-numeric: tabular-nums; }
+  .chip[aria-pressed="true"] { background: rgba(212,173,106,.16); color: var(--gold-2); border-color: var(--gold); }
+  /* team */
+  .team { display: flex; flex-direction: column; gap: 10px; }
+  .mate { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 10px; align-items: center; }
+  .mate img { width: 30px; height: 30px; border-radius: 50%; }
+  .mate .nm { font-size: 13px; }
+  .mate .sub { font-size: 11px; color: var(--muted); }
+  .mate .bar { height: 6px; border-radius: 3px; background: rgba(212,173,106,.1); overflow: hidden; margin-top: 4px; }
+  .mate .bar i { display: block; height: 100%; background: var(--gold); }
+  .mate b { font-family: var(--serif); font-weight: 400; font-size: 20px; color: var(--gold-2); font-variant-numeric: tabular-nums; }
+  .rank { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: var(--ink); background: var(--gold); font-weight: 600; }
+  /* board */
+  .board { display: grid; grid-template-columns: repeat(5, minmax(200px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 6px; }
+  .col { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; min-height: 160px; }
+  .col h3 { margin: 2px 4px 4px; font-size: 13px; font-weight: 500; display: flex; justify-content: space-between; align-items: center; }
+  .col h3 span { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .col.won { border-color: rgba(124,199,155,.45); }
+  .deal { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .deal .row1 { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+  .deal .meta { font-size: 11px; color: var(--muted); line-height: 1.5; }
+  .deal .move { display: flex; gap: 4px; justify-content: space-between; }
+  .deal .move .btn { padding: 3px 8px; }
+  /* table */
+  .tablewrap { overflow: auto; border: 1px solid var(--line); border-radius: 12px; max-height: 620px; background: var(--panel); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { position: sticky; top: 0; z-index: 1; background: var(--panel-2); color: var(--gold); font-weight: 500; font-size: 11px; text-align: right; padding: 10px 12px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tbody tr:hover td { background: rgba(212,173,106,.05); }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.muted { color: var(--muted); }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .input, .select, textarea { font: inherit; font-size: 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+  .input { flex: 1 1 220px; max-width: 360px; }
+  .count { color: var(--muted); font-size: 12px; }
+  /* feed */
+  .feed { display: flex; flex-direction: column; gap: 10px; }
+  .ev { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 10px; align-items: start; font-size: 13px; }
+  .ev img { width: 24px; height: 24px; border-radius: 50%; }
+  .ev .t { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  /* drawer */
+  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 20; }
+  .drawer { position: fixed; top: 0; bottom: 0; left: 0; width: min(480px, 100%); background: var(--panel); border-right: 1px solid var(--line-2); z-index: 21; overflow-y: auto; direction: rtl; text-align: right;
+    padding: calc(env(safe-area-inset-top, 0px) + 18px) max(18px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) max(18px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 16px; }
+  .drawer h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 24px; }
+  .dhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .kv { display: grid; grid-template-columns: 7.5em minmax(0,1fr); gap: 6px 10px; font-size: 13px; }
+  .kv span { color: var(--muted); }
+  .kv b { font-weight: 400; overflow-wrap: anywhere; }
+  .box { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .lbl { color: var(--gold); font-size: 11px; letter-spacing: .04em; margin-bottom: -8px; }
+  .stages { display: flex; gap: 6px; flex-wrap: wrap; }
+  .note { border-inline-start: 2px solid var(--line-2); padding-inline-start: 10px; display: flex; flex-direction: column; gap: 4px; }
+  .note .t { font-size: 11px; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .note p { margin: 0; font-size: 13px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .notes { display: flex; flex-direction: column; gap: 12px; }
+  .add { display: flex; flex-direction: column; gap: 8px; }
+  .add textarea { min-height: 72px; resize: vertical; width: 100%; }
+  .add .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .toast { position: fixed; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); left: 50%; transform: translateX(-50%); background: var(--raise); border: 1px solid var(--line-2); color: var(--text); border-radius: 10px; padding: 10px 16px; font-size: 13px; z-index: 30; box-shadow: 0 10px 30px rgba(0,0,0,.5); direction: rtl; }
+  .ro { border: 1px dashed var(--line-2); border-radius: 10px; padding: 10px 14px; color: var(--muted); font-size: 12px; }
+  @media (prefers-reduced-motion: no-preference) { .prog .bar i, .mate .bar i { transition: width .5s ease-out; } }
+</style>
+
+<div class="wrap" lang="ar" dir="rtl">
+  <header class="top">
+    <div class="mark"><div class="seal" aria-hidden="true">BG</div><div><small>BRAND GROWTH</small><h1>غرفة العمليات</h1></div></div>
+    <div class="me" id="me" hidden><span id="me-text"></span><img id="me-img" alt=""></div>
+  </header>
+  <section class="strip" id="strip" aria-label="الأرقام الرئيسية"></section>
+  <p class="ro" id="readonly" hidden>عندك صلاحية مشاهدة بس. عشان تاخد مهام وتكتب ملاحظات، اطلب من عمرو يضيفك Editor من زرار Share.</p>
+  <nav class="tabs" role="tablist" aria-label="الأقسام" id="tabs">
+    <button class="tab" role="tab" data-tab="today" aria-selected="true">اليوم<span class="n" id="n-today">—</span></button>
+    <button class="tab" role="tab" data-tab="deals" aria-selected="false">الصفقات<span class="n" id="n-deals">—</span></button>
+    <button class="tab" role="tab" data-tab="tasks" aria-selected="false">كل المهام<span class="n" id="n-tasks">—</span></button>
+    <button class="tab" role="tab" data-tab="brands" aria-selected="false">البراندات</button>
+    <button class="tab" role="tab" data-tab="team" aria-selected="false">إنجاز الأسبوع</button>
+  </nav>
+  <main class="view" id="view"><p class="empty">بيحمّل البيانات من الشيت…</p></main>
+</div>
+<div id="drawer-root"></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+(() => {
+  'use strict';
+  // ---------- state ----------
+  const S = {
+    db: null, user: null, me: null, canWrite: true,
+    leads: [], byRow: new Map(), dataInfo: null, loadError: '',
+    tasks: {}, deals: {}, notes: [], activity: [],
+    tab: 'today', taskFilter: '', search: '', stageFilter: '', drawerRow: null,
+    profiles: {},
+  };
+  const REPLY = new Set(['REPLIED', 'WANTS_VIDEO', 'VIDEO_SENT', 'NOT_INTERESTED']);
+  const DEAL_STAGES = [
+    { id: 'replied', label: 'ردّ', cls: 'gold' },
+    { id: 'meeting', label: 'اجتماع متحدد', cls: 'warn' },
+    { id: 'proposal', label: 'عرض اتبعت', cls: 'warn' },
+    { id: 'won', label: 'عميل', cls: 'ok' },
+    { id: 'lost', label: 'مش مناسب', cls: 'bad' },
+  ];
+  const TASK_TYPES = {
+    follow: { label: 'متابعة', cls: 'gold', pri: 0 },
+    video: { label: 'سجّل الفيديو', cls: 'warn', pri: 1 },
+    yes: { label: 'اكتب YES', cls: 'gold', pri: 2 },
+    dm: { label: 'ابعت دايركت', cls: 'ok', pri: 3 },
+    email: { label: 'اكتب الإيميل', cls: 'warn', pri: 4 },
+    fix: { label: 'صلّح الإيميل', cls: 'bad', pri: 5 },
+    bounce: { label: 'إيميل ارتد', cls: 'bad', pri: 6 },
+  };
+  const tz = 'Asia/Riyadh';
+  const dayOf = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  const today = () => dayOf(new Date());
+  const fmtDay = (s) => { if (!s) return ''; const [y, m, d] = s.split('-'); return (+d) + '/' + (+m); };
+  const fmtWhen = (iso) => { if (!iso) return ''; const d = new Date(iso); const day = dayOf(d); const t = new Intl.DateTimeFormat('ar-EG', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(d); return (day === today() ? 'النهارده' : fmtDay(day)) + ' · ' + t; };
+  const daysAgo = (s) => s ? Math.round((Date.parse(today() + 'T00:00:00Z') - Date.parse(s + 'T00:00:00Z')) / 86400000) : 9999;
+  const igHref = (h) => { const m = String(h || '').trim().match(/^@?([A-Za-z0-9._]{1,30})$/); return m ? 'https://www.instagram.com/' + m[1] + '/' : ''; };
+  const webHref = (w) => { const s = String(w || '').trim(); if (!s) return ''; if (/^https:\/\//i.test(s)) return s; if (/^[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/i.test(s)) return 'https://' + s; return ''; };
+  const stageCls = (s) => s === 'رد' ? 'ok' : (s === 'ارتد' || s === 'خطأ في الإيميل') ? 'bad' : (s === 'ناقصه إيميل' || s === 'مستني الإرسال') ? 'warn' : s === 'في السلسلة' ? 'gold' : '';
+
+  // ---------- tiny DOM helper ----------
+  const h = (tag, attrs, ...kids) => {
+    const el = document.createElement(tag);
+    if (attrs) for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'text') el.textContent = v;
+      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat()) if (c != null && c !== false) el.append(c.nodeType ? c : document.createTextNode(String(c)));
+    return el;
+  };
+  const checkSvg = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 16 16'); s.setAttribute('aria-hidden', 'true'); const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', 'M3 8.5l3 3 7-7'); p.setAttribute('fill', 'none'); p.setAttribute('stroke', 'currentColor'); p.setAttribute('stroke-width', '2.2'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); s.appendChild(p); return s; };
+  let toastT = 0;
+  const toast = (msg) => { const t = document.getElementById('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2600); };
+
+  // ---------- people ----------
+  const who = (id) => { const p = S.profiles[id]; return { name: (p && p.name) || (S.me && id === S.me.id ? 'إنت' : 'حد من التيم'), img: p ? p.avatarUrl : '' }; };
+  let profTimer = 0;
+  const resolvePeople = () => {
+    if (!S.user) return;
+    clearTimeout(profTimer);
+    profTimer = setTimeout(async () => {
+      const ids = new Set();
+      Object.values(S.tasks).forEach((t) => t.by && ids.add(t.by));
+      Object.values(S.deals).forEach((d) => d.by && ids.add(d.by));
+      S.notes.forEach((n) => n.by && ids.add(n.by));
+      S.activity.forEach((a) => a.by && ids.add(a.by));
+      if (S.me && S.me.id) ids.add(S.me.id);
+      const list = [...ids].filter((x) => typeof x === 'string');
+      if (!list.length) return;
+      try { S.profiles = await S.user.profiles(list); render(); } catch (e) {}
+    }, 150);
+  };
+  const avatar = (id, size) => { const w = who(id); return w.img ? h('img', { src: w.img, alt: '', width: size || 20, height: size || 20 }) : null; };
+
+  // ---------- derived ----------
+  const dealOf = (r) => { const d = S.deals['r' + r.row]; if (d && d.stage) return d; if (REPLY.has(r.status)) return { stage: r.status === 'NOT_INTERESTED' ? 'lost' : 'replied', derived: true }; return null; };
+  const notesOf = (row) => S.notes.filter((n) => n.row === row).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  const buildTasks = () => {
+    const out = [];
+    const add = (type, r, why, extra) => out.push(Object.assign({ key: type + '-' + r.row, type, row: r.row, brand: r.brand, why, opens: r.opens || 0, r }, extra || {}));
+    const t0 = today();
+    S.notes.forEach((n) => {
+      if (n.follow && !n.followDone && n.follow <= t0) {
+        const r = S.byRow.get(n.row) || { row: n.row, brand: n.brand || ('صف ' + n.row), opens: 0 };
+        out.push({ key: 'follow-' + n.id, type: 'follow', row: n.row, brand: r.brand, why: 'متابعة ' + (n.follow < t0 ? 'متأخرة من ' + fmtDay(n.follow) : 'النهارده') + ': ' + String(n.text || '').slice(0, 90), opens: 0, r, noteId: n.id });
+      }
+    });
+    S.leads.forEach((r) => {
+      const replied = REPLY.has(r.status);
+      if (r.stage === 'ناقصه إيميل') add('email', r, 'دوّر على إيميل البراند واكتبه في عمود email في الشيت');
+      else if (r.stage === 'مستني الإرسال' && r.approved !== 'YES') add('yes', r, 'راجع البراند في الشيت واكتب YES في عمود approved');
+      if (r.stage === 'خطأ في الإيميل') add('fix', r, r.error || 'الإيميل فيه مشكلة');
+      if (r.status === 'BOUNCED') add('bounce', r, 'الإيميل ارتد: دوّر على إيميل تاني أو ابعت دايركت');
+      if (r.status === 'WANTS_VIDEO' && r.video_link !== 'YES') add('video', r, 'اقرا الرد، وبعدها حط لينك الفيديو في video_link');
+      if (!replied && r.status !== 'BOUNCED' && r.opens >= 5 && r.dm_ready === 'YES' && r.dm_sent !== 'YES') add('dm', r, 'فتح الإيميل ' + r.opens + ' مرة، آخرها ' + fmtDay(r.last_open) + '. انسخ الرسالة وابعتها على انستجرام');
+    });
+    out.sort((a, b) => (TASK_TYPES[a.type].pri - TASK_TYPES[b.type].pri) || (b.opens - a.opens) || (b.row - a.row));
+    return out;
+  };
+  const taskState = (t) => S.tasks[t.key] || null;
+  const isDoneTask = (t) => { const s = taskState(t); return !!(s && s.status === 'done'); };
+  const doneToday = (t) => { const s = taskState(t); return !!(s && s.status === 'done' && s.at && dayOf(new Date(s.at)) === today()); };
+
+  // ---------- writes ----------
+  const guard = () => { if (!S.db) { toast('الحفظ مش متاح هنا.'); return false; } if (!S.canWrite) { toast('عندك صلاحية مشاهدة بس.'); return false; } return true; };
+  const logAct = async (kind, label, row, brand) => { try { await S.db.collection('activity').add({ kind, label, row, brand, by: S.me.id, at: new Date().toISOString() }); } catch (e) {} };
+  const fail = (e) => { if (e && e.code === 'invalid_argument') { S.canWrite = false; document.getElementById('readonly').hidden = false; toast('مقدرتش أحفظ: صلاحيتك مشاهدة بس.'); } else if (e && e.code === 'quota_exceeded') toast('المساحة خلصت، كلم عمرو.'); else toast('مقدرتش أحفظ، جرّب تاني.'); };
+  const claimTask = async (t) => {
+    if (!guard()) return;
+    const s = taskState(t);
+    try {
+      if (s && s.status === 'claimed' && s.by === S.me.id) await S.db.doc('tasks/' + t.key).delete();
+      else { await S.db.doc('tasks/' + t.key).set({ status: 'claimed', by: S.me.id, at: new Date().toISOString(), type: t.type, row: t.row, brand: t.brand }); toast('المهمة بقت عليك'); }
+    } catch (e) { fail(e); }
+  };
+  const toggleDone = async (t) => {
+    if (!guard()) return;
+    const s = taskState(t);
+    try {
+      if (s && s.status === 'done') { await S.db.doc('tasks/' + t.key).delete(); }
+      else {
+        await S.db.doc('tasks/' + t.key).set({ status: 'done', by: S.me.id, at: new Date().toISOString(), type: t.type, row: t.row, brand: t.brand });
+        if (t.noteId) { try { await S.db.doc('notes/' + t.noteId).update({ followDone: true }); } catch (e) {} }
+        await logAct('task', TASK_TYPES[t.type].label, t.row, t.brand);
+        toast('تمام، اتعلّمت إنها خلصت');
+      }
+    } catch (e) { fail(e); }
+  };
+  const setDeal = async (r, stage, meeting) => {
+    if (!guard()) return;
+    const cur = S.deals['r' + r.row] || {};
+    const body = { row: r.row, brand: r.brand, stage, meeting: meeting != null ? meeting : (cur.meeting || ''), by: S.me.id, at: new Date().toISOString() };
+    try {
+      await S.db.doc('deals/r' + r.row).set(body);
+      if (stage !== cur.stage) await logAct('deal', 'حرّك ' + r.brand + ' لـ ' + DEAL_STAGES.find((s) => s.id === stage).label, r.row, r.brand);
+      toast('اتحفظ');
+    } catch (e) { fail(e); }
+  };
+  const removeDeal = async (r) => { if (!guard()) return; try { await S.db.doc('deals/r' + r.row).delete(); toast('اتشال من الصفقات'); } catch (e) { fail(e); } };
+  const addNote = async (r, text, follow) => {
+    if (!guard()) return false;
+    try {
+      await S.db.collection('notes').add({ row: r.row, brand: r.brand, text, follow: follow || '', followDone: false, by: S.me.id, at: new Date().toISOString() });
+      await logAct('note', 'ملاحظة على ' + r.brand, r.row, r.brand);
+      toast('الملاحظة اتحفظت'); return true;
+    } catch (e) { fail(e); return false; }
+  };
+  const copyText = async (text, btn) => {
+    try { await navigator.clipboard.writeText(text); toast('اتنسخت'); }
+    catch (e) {
+      const box = btn && btn.closest('.dm-wrap') && btn.closest('.dm-wrap').querySelector('.box');
+      if (box) { const rng = document.createRange(); rng.selectNodeContents(box); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(rng); }
+      toast('حدّدت النص، انسخه بـ Ctrl+C');
+    }
+  };
+
+  // ---------- render pieces ----------
+  const brandLink = (row, label) => h('button', { class: 'link', type: 'button', onclick: () => openDrawer(row), text: label });
+  const taskItem = (t, compact) => {
+    const s = taskState(t); const done = s && s.status === 'done';
+    const claimedBy = s && s.status === 'claimed' ? s.by : null;
+    const tt = TASK_TYPES[t.type];
+    const acts = h('div', { class: 'acts' });
+    if (done) acts.append(h('span', { class: 'who' }, avatar(s.by), who(s.by).name + ' · ' + fmtWhen(s.at)));
+    else if (claimedBy) {
+      acts.append(h('span', { class: 'who' }, avatar(claimedBy), claimedBy === (S.me && S.me.id) ? 'معاك' : 'مع ' + who(claimedBy).name));
+      if (claimedBy === (S.me && S.me.id)) acts.append(h('button', { class: 'btn ghost', type: 'button', onclick: () => claimTask(t), text: 'سيبها' }));
+    } else acts.append(h('button', { class: 'btn', type: 'button', onclick: () => claimTask(t), text: 'آخدها', disabled: !S.canWrite }));
+    if (t.type === 'dm' && !done) acts.append(h('button', { class: 'btn solid', type: 'button', onclick: () => openDrawer(t.row), text: 'الرسالة' }));
+    return h('div', { class: 'item' + (done ? ' done' : '') },
+      h('button', { class: 'check', type: 'button', 'aria-pressed': String(!!done), 'aria-label': done ? 'رجّعها مفتوحة' : 'علّمها إنها خلصت', onclick: () => toggleDone(t), disabled: !S.canWrite }, checkSvg()),
+      h('div', null,
+        h('div', { class: 'title' }, h('span', { class: 'pill ' + tt.cls, text: tt.label }), brandLink(t.row, t.brand), compact ? null : h('span', { class: 'count', text: 'صف ' + t.row })),
+        h('div', { class: 'why', text: t.why })),
+      acts);
+  };
+
+  const renderStrip = () => {
+    const el = document.getElementById('strip');
+    const L = S.leads; const sent = L.filter((r) => r.first_email);
+    const replied = L.filter((r) => REPLY.has(r.status)).length;
+    const meetings = Object.values(S.deals).filter((d) => d.stage === 'meeting').length;
+    const won = Object.values(S.deals).filter((d) => d.stage === 'won').length;
+    const hot = L.filter((r) => !REPLY.has(r.status) && r.status !== 'BOUNCED' && r.opens >= 5 && daysAgo(r.last_open) <= 14).length;
+    const pct = (a, b) => b ? (a / b * 100).toFixed(1) + '%' : '—';
+    const stat = (label, val, sub, gold) => h('div', { class: 'stat' + (gold ? ' gold' : '') }, h('span', { text: label }), h('b', { text: val }), sub ? h('em', { text: sub }) : null);
+    el.replaceChildren(
+      stat('براندات اتبعتلها', sent.length.toLocaleString('en'), null, true),
+      stat('ردّوا', String(replied), 'نسبة الرد ' + pct(replied, sent.length)),
+      stat('فرص ساخنة', String(hot), 'بيفتحوا الإيميل كتير'),
+      stat('اجتماعات متحددة', String(meetings), null, true),
+      stat('عملاء', String(won)),
+    );
+  };
+
+  const renderToday = (view) => {
+    const all = buildTasks();
+    const open = all.filter((t) => !isDoneTask(t));
+    const doneT = all.filter(doneToday);
+    const mission = open.slice(0, 10);
+    const total = mission.length + doneT.length;
+    const myId = S.me && S.me.id;
+    const myDone = Object.values(S.tasks).filter((s) => s.status === 'done' && s.by === myId && s.at && dayOf(new Date(s.at)) === today()).length;
+    // follow-ups
+    const t0 = today();
+    const follows = S.notes.filter((n) => n.follow && !n.followDone).sort((a, b) => a.follow.localeCompare(b.follow));
+    const upcoming = follows.filter((n) => n.follow > t0).slice(0, 6);
+    // team today
+    const byPerson = {};
+    Object.values(S.tasks).forEach((s) => { if (s.status === 'done' && s.at && dayOf(new Date(s.at)) === t0) byPerson[s.by] = (byPerson[s.by] || 0) + 1; });
+    const people = Object.entries(byPerson).sort((a, b) => b[1] - a[1]);
+    const maxP = people.length ? people[0][1] : 1;
+
+    const missionCard = h('div', { class: 'card' },
+      h('div', { class: 'h2' }, h('div', null, h('h2', { text: 'مهمة اليوم' }), h('p', { text: 'أهم 10 حاجات دلوقتي، مترتبة: المتابعات، الفيديوهات، الموافقات، وبعدها الدايركت للبراندات اللي بتفتح الإيميل أكتر. خُد المهمة باسمك، ولما تخلصها دوس على الدايرة.' }))),
+      h('div', { class: 'prog' }, h('div', { class: 'bar' }, h('i', { style: 'width:' + (total ? Math.round(doneT.length / total * 100) : 0) + '%' })), h('b', { text: doneT.length + ' من ' + total + ' خلصت النهارده' })),
+      h('div', { class: 'items' }, doneT.map((t) => taskItem(t)), mission.map((t) => taskItem(t)),
+        !mission.length && !doneT.length ? h('p', { class: 'empty', text: 'مفيش مهام دلوقتي. كل حاجة متغطية.' }) : null));
+
+    const side = h('div', { style: 'display:flex;flex-direction:column;gap:18px;min-width:0' },
+      h('div', { class: 'card' },
+        h('h3', { text: 'التيم النهارده' }),
+        people.length ? h('div', { class: 'team' }, people.map(([id, n]) => h('div', { class: 'mate' }, avatar(id, 30) || h('span', { class: 'rank', text: '•' }),
+          h('div', null, h('div', { class: 'nm', text: who(id).name }), h('div', { class: 'bar' }, h('i', { style: 'width:' + Math.round(n / maxP * 100) + '%' }))), h('b', { text: String(n) }))))
+          : h('p', { class: 'empty', text: 'محدش خلّص مهام النهارده لسه.' + (myId ? ' ابدأ إنت.' : '') }),
+        myId ? h('p', { class: 'count', text: 'إنت خلصت ' + myDone + ' مهمة النهارده.' }) : null),
+      h('div', { class: 'card' },
+        h('h3', { text: 'متابعات جاية' }),
+        h('p', { class: 'hint', text: 'من الملاحظات اللي التيم حدد لها ميعاد. المتابعات اللي ميعادها جه بتظهر في مهمة اليوم.' }),
+        upcoming.length ? h('div', { class: 'items' }, upcoming.map((n) => h('div', { class: 'note' },
+          h('div', { class: 't' }, h('span', { class: 'pill gold', text: fmtDay(n.follow) }), brandLink(n.row, n.brand || ('صف ' + n.row))),
+          h('p', { text: n.text }))))
+          : h('p', { class: 'empty', text: 'مفيش متابعات متحددة. افتح أي براند واكتب ملاحظة بميعاد متابعة.' })));
+    view.replaceChildren(h('div', { class: 'cols' }, missionCard, side));
+  };
+
+  const renderDeals = (view) => {
+    const rows = [];
+    S.leads.forEach((r) => { const d = dealOf(r); if (d) rows.push({ r, d }); });
+    Object.values(S.deals).forEach((d) => { if (!S.byRow.has(d.row)) rows.push({ r: { row: d.row, brand: d.brand || ('صف ' + d.row) }, d }); });
+    const board = h('div', { class: 'board' }, DEAL_STAGES.map((st, i) => {
+      const items = rows.filter((x) => x.d.stage === st.id).sort((a, b) => String(b.d.at || '').localeCompare(String(a.d.at || '')) || b.r.row - a.r.row);
+      return h('div', { class: 'col' + (st.id === 'won' ? ' won' : '') },
+        h('h3', null, h('span', { class: 'pill ' + st.cls, text: st.label }), h('span', { text: String(items.length) })),
+        items.length ? items.map(({ r, d }) => {
+          const last = notesOf(r.row)[0];
+          return h('div', { class: 'deal' },
+            h('div', { class: 'row1' }, brandLink(r.row, r.brand), d.by ? avatar(d.by) : null),
+            h('div', { class: 'meta' },
+              d.meeting ? 'الاجتماع: ' + fmtDay(d.meeting) : null,
+              d.meeting && last ? ' · ' : null,
+              last ? String(last.text).slice(0, 70) : (!d.meeting ? (r.reply ? String(r.reply).slice(0, 70) : '') : null)),
+            S.canWrite ? h('div', { class: 'move' },
+              h('button', { class: 'btn', type: 'button', disabled: i === DEAL_STAGES.length - 1, 'aria-label': 'للمرحلة الجاية', onclick: () => setDeal(r, DEAL_STAGES[i + 1].id), text: (DEAL_STAGES[i + 1] ? DEAL_STAGES[i + 1].label : '') + ' ←' }),
+              h('button', { class: 'btn ghost', type: 'button', disabled: i === 0, 'aria-label': 'للمرحلة اللي قبل', onclick: () => setDeal(r, DEAL_STAGES[i - 1].id), text: '→' })) : null);
+        }) : h('p', { class: 'empty', text: 'فاضي' }));
+    }));
+    view.replaceChildren(
+      h('div', { class: 'h2' }, h('div', null, h('h2', { text: 'الصفقات' }), h('p', { text: 'كل براند ردّ بيظهر هنا تلقائي في "ردّ". حرّكه بالأزرار لما يتحدد اجتماع أو يتبعتله عرض، وحط ميعاد الاجتماع من صفحة البراند. وتقدر تضيف أي براند للصفقات من صفحته.' }))),
+      board);
+  };
+
+  const renderTasks = (view) => {
+    const all = buildTasks().filter((t) => !isDoneTask(t));
+    const counts = {}; all.forEach((t) => { counts[t.type] = (counts[t.type] || 0) + 1; });
+    const mineCount = all.filter((t) => { const s = taskState(t); return s && s.status === 'claimed' && S.me && s.by === S.me.id; }).length;
+    const f = S.taskFilter;
+    const list = all.filter((t) => !f || (f === 'mine' ? (taskState(t) && taskState(t).by === (S.me && S.me.id)) : f === 'free' ? !taskState(t) : t.type === f));
+    const chip = (label, val) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(f === val), onclick: () => { S.taskFilter = val; render(); }, text: label });
+    view.replaceChildren(
+      h('div', { class: 'h2' }, h('div', null, h('h2', { text: 'كل المهام المفتوحة' }), h('p', { text: 'المهام بتتولد من الشيت ومن الملاحظات. لما تتعمل في الشيت (زي YES أو dm_sent) بتختفي مع تحديث البيانات بالليل، ولما تعلّمها هنا بتختفي على طول.' }))),
+      h('div', { class: 'chips' }, chip('الكل · ' + all.length, ''), chip('معايا · ' + mineCount, 'mine'), chip('محدش أخدها', 'free'),
+        Object.keys(TASK_TYPES).filter((k) => counts[k]).map((k) => chip(TASK_TYPES[k].label + ' · ' + counts[k], k))),
+      h('div', { class: 'items' }, list.slice(0, 200).map((t) => taskItem(t)), !list.length ? h('p', { class: 'empty', text: 'مفيش مهام هنا.' }) : null,
+        list.length > 200 ? h('p', { class: 'count', text: 'ظاهر أول 200 من ' + list.length + '. استخدم الفلاتر.' }) : null));
+  };
+
+  const renderBrands = (view) => {
+    const stages = {}; S.leads.forEach((r) => { stages[r.stage] = (stages[r.stage] || 0) + 1; });
+    const q = S.search.trim().toLowerCase();
+    const rows = S.leads.filter((r) => (!S.stageFilter || r.stage === S.stageFilter) && (!q || (r.brand + ' ' + r.email + ' ' + r.instagram + ' ' + r.website).toLowerCase().includes(q))).sort((a, b) => b.row - a.row);
+    const search = h('input', { class: 'input', id: 'brand-search', type: 'search', placeholder: 'دوّر باسم البراند أو الإيميل أو انستجرام', 'aria-label': 'بحث', value: S.search });
+    search.addEventListener('input', () => { S.search = search.value; renderBrandRows(); });
+    const sel = h('select', { class: 'select', id: 'stage-filter', 'aria-label': 'الحالة', onchange: (e) => { S.stageFilter = e.target.value; renderBrandRows(); } },
+      h('option', { value: '', text: 'كل الحالات' }), Object.entries(stages).map(([k, n]) => h('option', { value: k, text: k + ' (' + n + ')', selected: S.stageFilter === k })));
+    const tbody = h('tbody', { id: 'brand-rows' });
+    const count = h('span', { class: 'count', id: 'brand-count' });
+    view.replaceChildren(
+      h('div', { class: 'h2' }, h('div', null, h('h2', { text: 'البراندات' }), h('p', { text: 'اضغط على أي براند عشان تشوف تفاصيله، رسالة الدايركت، الملاحظات، وتحطه في الصفقات.' }))),
+      h('div', { class: 'toolbar' }, search, sel, count),
+      h('div', { class: 'tablewrap' }, h('table', null, h('thead', null, h('tr', null, ['الصف', 'البراند', 'الحالة', 'صفقة', 'أول إيميل', 'فتح', 'من', 'البلد', 'ملاحظات'].map((x) => h('th', { text: x })))), tbody)));
+    renderBrandRows();
+  };
+  const renderBrandRows = () => {
+    const tbody = document.getElementById('brand-rows'); if (!tbody) return;
+    const q = S.search.trim().toLowerCase();
+    const rows = S.leads.filter((r) => (!S.stageFilter || r.stage === S.stageFilter) && (!q || (r.brand + ' ' + r.email + ' ' + r.instagram + ' ' + r.website).toLowerCase().includes(q))).sort((a, b) => b.row - a.row);
+    const cnt = document.getElementById('brand-count'); if (cnt) cnt.textContent = rows.length + ' براند';
+    tbody.replaceChildren(...rows.slice(0, 400).map((r) => {
+      const d = dealOf(r); const st = d ? DEAL_STAGES.find((s) => s.id === d.stage) : null; const nn = notesOf(r.row).length;
+      return h('tr', null,
+        h('td', { class: 'num', text: String(r.row) }), h('td', null, brandLink(r.row, r.brand)),
+        h('td', null, h('span', { class: 'pill ' + stageCls(r.stage), text: r.stage })),
+        h('td', null, st ? h('span', { class: 'pill ' + st.cls, text: st.label }) : ''),
+        h('td', { class: 'num', text: fmtDay(r.first_email) }), h('td', { class: 'num', text: String(r.opens || 0) }),
+        h('td', { class: 'muted', text: r.sender }), h('td', { class: 'muted', text: r.country }), h('td', { class: 'num', text: nn ? String(nn) : '' }));
+    }), ...(rows.length ? [] : [h('tr', null, h('td', { colspan: '9', class: 'muted', text: 'مفيش براندات بالبحث ده.' }))]));
+  };
+
+  const renderTeam = (view) => {
+    const since = Date.now() - 7 * 86400000;
+    const recent = S.activity.filter((a) => a.at && Date.parse(a.at) >= since);
+    const P = {};
+    const bump = (id, k) => { if (!id) return; P[id] = P[id] || { task: 0, dm: 0, note: 0, deal: 0 }; P[id][k]++; };
+    Object.values(S.tasks).forEach((s) => { if (s.status === 'done' && s.at && Date.parse(s.at) >= since) { bump(s.by, 'task'); if (s.type === 'dm') bump(s.by, 'dm'); } });
+    recent.forEach((a) => { if (a.kind === 'note') bump(a.by, 'note'); if (a.kind === 'deal') bump(a.by, 'deal'); });
+    const ranked = Object.entries(P).map(([id, v]) => ({ id, ...v, score: v.task + v.note + v.deal * 2 })).sort((a, b) => b.score - a.score);
+    const max = ranked.length ? ranked[0].score : 1;
+    const feed = S.activity.slice(0, 40);
+    view.replaceChildren(h('div', { class: 'cols' },
+      h('div', { class: 'card' },
+        h('div', { class: 'h2' }, h('div', null, h('h2', { text: 'إنجاز آخر 7 أيام' }), h('p', { text: 'النقط: كل مهمة خلصت بنقطة، وكل ملاحظة بنقطة، وكل تحريك صفقة بنقطتين.' }))),
+        ranked.length ? h('div', { class: 'team' }, ranked.map((p, i) => h('div', { class: 'mate' },
+          h('span', { class: 'rank', text: String(i + 1) }),
+          h('div', null, h('div', { class: 'nm' }, avatar(p.id), ' ', who(p.id).name),
+            h('div', { class: 'sub', text: p.task + ' مهمة · ' + p.dm + ' دايركت · ' + p.note + ' ملاحظة · ' + p.deal + ' صفقة' }),
+            h('div', { class: 'bar' }, h('i', { style: 'width:' + Math.round(p.score / max * 100) + '%' }))),
+          h('b', { text: String(p.score) }))))
+          : h('p', { class: 'empty', text: 'لسه محدش اشتغل على اللوحة الأسبوع ده.' })),
+      h('div', { class: 'card' },
+        h('h3', { text: 'آخر حاجات اتعملت' }),
+        feed.length ? h('div', { class: 'feed' }, feed.map((a) => h('div', { class: 'ev' }, avatar(a.by, 24) || h('span'),
+          h('div', null, h('div', null, h('b', { style: 'font-weight:500', text: who(a.by).name }), ' · ', a.kind === 'task' ? 'خلّص "' + a.label + '" لـ ' : '', a.kind === 'task' && a.row ? brandLink(a.row, a.brand || '') : (a.kind !== 'task' ? a.label : '')),
+            h('div', { class: 't', text: fmtWhen(a.at) })))))
+          : h('p', { class: 'empty', text: 'مفيش نشاط لسه.' }))));
+  };
+
+  // ---------- drawer ----------
+  const openDrawer = (row) => { S.drawerRow = row; renderDrawer(true); };
+  const closeDrawer = () => { S.drawerRow = null; document.getElementById('drawer-root').replaceChildren(); };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.drawerRow != null) closeDrawer(); });
+  let noteDraft = { row: null, text: '', follow: '' };
+  const renderDrawer = (fresh) => {
+    const root = document.getElementById('drawer-root');
+    if (S.drawerRow == null) { root.replaceChildren(); return; }
+    const r = S.byRow.get(S.drawerRow) || { row: S.drawerRow, brand: 'صف ' + S.drawerRow };
+    if (noteDraft.row !== r.row) noteDraft = { row: r.row, text: '', follow: '' };
+    // keep a focused textarea alive across live re-renders
+    const keep = !fresh && root.querySelector('textarea');
+    const d = dealOf(r);
+    const ig = igHref(r.instagram), web = webHref(r.website);
+    const kv = (k, v) => [h('span', { text: k }), h('b', null, v == null || v === '' ? '—' : v)];
+    const ta = keep || h('textarea', { id: 'note-text', placeholder: 'اكتب اللي حصل: كلمتهم واتساب، طلبوا يرجعوا الأسبوع الجاي…', 'aria-label': 'ملاحظة' });
+    if (!keep) { ta.value = noteDraft.text; ta.addEventListener('input', () => { noteDraft.text = ta.value; }); }
+    const fd = h('input', { class: 'input', type: 'date', id: 'note-follow', 'aria-label': 'ميعاد المتابعة', min: today(), value: noteDraft.follow, style: 'flex:0 1 170px' });
+    fd.addEventListener('change', () => { noteDraft.follow = fd.validity.valid ? fd.value : ''; });
+    const saveBtn = h('button', { class: 'btn solid', type: 'button', text: 'احفظ الملاحظة', disabled: !S.canWrite, onclick: async () => {
+      const text = ta.value.trim(); if (!text) { toast('اكتب الملاحظة الأول'); return; }
+      saveBtn.disabled = true;
+      const ok = await addNote(r, text, noteDraft.follow);
+      saveBtn.disabled = false;
+      if (ok) { noteDraft = { row: r.row, text: '', follow: '' }; ta.value = ''; fd.value = ''; }
+    } });
+    const meet = h('input', { class: 'input', type: 'date', 'aria-label': 'ميعاد الاجتماع', value: (S.deals['r' + r.row] && S.deals['r' + r.row].meeting) || '', style: 'flex:0 1 170px' });
+    meet.addEventListener('change', () => { if (meet.value && meet.validity.valid) setDeal(r, 'meeting', meet.value); });
+    const notes = notesOf(r.row);
+    const panel = h('aside', { class: 'drawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'تفاصيل ' + r.brand },
+      h('div', { class: 'dhead' },
+        h('div', null, h('div', { class: 'count', text: 'صف ' + r.row + ' في الشيت' }), h('h2', { text: r.brand }),
+          h('div', { style: 'display:flex;gap:6px;margin-top:6px;flex-wrap:wrap' }, r.stage ? h('span', { class: 'pill ' + stageCls(r.stage), text: r.stage }) : null, r.custom_video === 'YES' ? h('span', { class: 'pill gold', text: 'فيديو مخصص' }) : null, r.check_email === 'YES' ? h('span', { class: 'pill warn', text: 'اتأكد من الإيميل' }) : null)),
+        h('button', { class: 'btn ghost', type: 'button', onclick: closeDrawer, 'aria-label': 'اقفل', text: '✕' })),
+      h('div', { class: 'kv' },
+        kv('الإيميل', r.email ? h('span', { dir: 'ltr', text: r.email }) : ''),
+        kv('انستجرام', ig ? h('a', { class: 'ext', href: ig, target: '_blank', rel: 'noopener', dir: 'ltr', text: r.instagram }) : (r.instagram || '')),
+        kv('الموقع', web ? h('a', { class: 'ext', href: web, target: '_blank', rel: 'noopener', dir: 'ltr', text: r.website }) : (r.website || '')),
+        kv('البلد', r.country), kv('اتبعت من', r.sender ? r.sender + '@' : ''),
+        kv('أول إيميل', fmtDay(r.first_email)), kv('آخر إيميل', fmtDay(r.last_sent)),
+        kv('الفتح', r.opens ? r.opens + ' مرة، آخرها ' + fmtDay(r.last_open) : '0'),
+        kv('قصة النجاح', r.case_study ? 'اتبعتت ' + fmtDay(r.case_study) : '')),
+      r.reply ? [h('div', { class: 'lbl', text: 'ردّهم' }), h('div', { class: 'box', text: r.reply })] : null,
+      r.dm ? [h('div', { class: 'lbl', text: 'رسالة الدايركت' }), h('div', { class: 'dm-wrap', style: 'display:flex;flex-direction:column;gap:8px' }, h('div', { class: 'box', text: r.dm }),
+        h('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' },
+          h('button', { class: 'btn solid', type: 'button', onclick: (e) => copyText(r.dm, e.currentTarget), text: 'انسخ الرسالة' }),
+          ig ? h('a', { class: 'btn', href: ig, target: '_blank', rel: 'noopener', text: 'افتح انستجرام' }) : null,
+          (() => { const t = buildTasks().find((x) => x.key === 'dm-' + r.row); return t ? h('button', { class: 'btn', type: 'button', disabled: !S.canWrite, onclick: () => toggleDone(t), text: isDoneTask(t) ? 'رجّعها' : 'علّم إنها اتبعتت' }) : null; })()))] : null,
+      h('div', { class: 'lbl', text: 'الصفقة' }),
+      h('div', { class: 'stages' }, DEAL_STAGES.map((st) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(!!(d && d.stage === st.id)), disabled: !S.canWrite, onclick: () => setDeal(r, st.id), text: st.label })),
+        S.deals['r' + r.row] && !REPLY.has(r.status) ? h('button', { class: 'btn ghost', type: 'button', disabled: !S.canWrite, onclick: () => removeDeal(r), text: 'شيله من الصفقات' }) : null),
+      h('div', { style: 'display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)' }, 'ميعاد الاجتماع:', meet),
+      h('div', { class: 'lbl', text: 'الملاحظات' }),
+      h('div', { class: 'add' }, ta, h('div', { class: 'row' }, 'متابعة يوم:', fd, saveBtn)),
+      notes.length ? h('div', { class: 'notes' }, notes.map((n) => h('div', { class: 'note' },
+        h('div', { class: 't' }, avatar(n.by), who(n.by).name, '·', fmtWhen(n.at), n.follow ? h('span', { class: 'pill ' + (n.followDone ? 'ok' : 'gold'), text: (n.followDone ? 'اتابعت ' : 'متابعة ') + fmtDay(n.follow) }) : null),
+        h('p', { text: n.text })))) : h('p', { class: 'empty', text: 'مفيش ملاحظات لسه.' }));
+    const scrim = h('div', { class: 'scrim', onclick: closeDrawer });
+    const scroll = root.querySelector('.drawer') ? root.querySelector('.drawer').scrollTop : 0;
+    root.replaceChildren(scrim, panel);
+    if (!fresh) panel.scrollTop = scroll;
+    if (keep && document.activeElement !== keep) { /* re-attached */ }
+  };
+
+  // ---------- main render ----------
+  const tabsEl = document.getElementById('tabs');
+  tabsEl.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => { S.tab = b.dataset.tab; render(); }));
+  const render = () => {
+    tabsEl.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === S.tab)));
+    const view = document.getElementById('view');
+    if (!S.leads.length) {
+      view.replaceChildren(h('p', { class: S.loadError ? 'empty' : 'empty', text: S.loadError || 'بيحمّل البيانات من الشيت…' }));
+      return;
+    }
+    renderStrip();
+    const all = buildTasks(); const open = all.filter((t) => !isDoneTask(t));
+    document.getElementById('n-today').textContent = String(Math.min(open.length, 10));
+    document.getElementById('n-tasks').textContent = String(open.length);
+    let dealsN = 0; S.leads.forEach((r) => { const d = dealOf(r); if (d && d.stage !== 'lost' && d.stage !== 'won') dealsN++; });
+    document.getElementById('n-deals').textContent = String(dealsN);
+    const active = document.activeElement;
+    if (S.tab === 'brands' && active && active.id === 'brand-search' && view.querySelector('#brand-rows')) { renderBrandRows(); }
+    else ({ today: renderToday, deals: renderDeals, tasks: renderTasks, brands: renderBrands, team: renderTeam })[S.tab](view);
+    if (S.drawerRow != null) {
+      const a = document.activeElement; const root = document.getElementById('drawer-root');
+      const typing = a && root.contains(a) && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT');
+      if (!typing) renderDrawer(false);
+    }
+  };
+
+  // ---------- data loading ----------
+  const loadLeads = async (info) => {
+    if (!info || !info.url || !/^\/_blob\/[0-9a-f]{32}$/.test(info.url)) { S.loadError = 'لسه مفيش بيانات مرفوعة للوحة.'; render(); return; }
+    if (S.dataInfo && S.dataInfo.url === info.url && S.leads.length) return;
+    try {
+      const res = await fetch(info.url);
+      if (!res.ok) throw new Error('http ' + res.status);
+      const rows = await res.json();
+      S.leads = Array.isArray(rows) ? rows : [];
+      S.byRow = new Map(S.leads.map((r) => [r.row, r]));
+      S.dataInfo = info; S.loadError = '';
+    } catch (e) { S.loadError = 'مقدرتش أحمّل بيانات الشيت. جرّب تعمل refresh.'; }
+    render();
+  };
+
+  (async () => {
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    S.db = db; S.user = user;
+    if (user) {
+      S.me = await user.me();
+      const meEl = document.getElementById('me');
+      document.getElementById('me-text').replaceChildren('أهلًا ', h('b', { text: S.me.name || 'بيك' }));
+      document.getElementById('me-img').src = S.me.avatarUrl;
+      meEl.hidden = false;
+      const cw = await user.can('data.write');
+      if (cw === false || !S.me.id) { S.canWrite = false; document.getElementById('readonly').hidden = false; }
+    } else { S.canWrite = false; }
+    if (!db) { S.loadError = 'اللوحة محتاجة تكون مسجّل دخول على Claude عشان تفتح.'; render(); return; }
+    const onErr = () => {};
+    db.doc('config/data').onSnapshot((snap) => { loadLeads(snap.exists ? snap.data() : null); }, () => { S.loadError = 'مقدرتش أقرا إعدادات اللوحة.'; render(); });
+    db.collection('tasks').onSnapshot((snap) => { const o = {}; snap.docs.forEach((d) => { o[d.id] = d.data(); }); S.tasks = o; resolvePeople(); render(); }, onErr);
+    db.collection('deals').onSnapshot((snap) => { const o = {}; snap.docs.forEach((d) => { o[d.id] = d.data(); }); S.deals = o; resolvePeople(); render(); }, onErr);
+    db.collection('notes').onSnapshot((snap) => { S.notes = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())); resolvePeople(); render(); }, onErr);
+    db.collection('activity').orderBy('at', 'desc').limit(500).onSnapshot((snap) => { S.activity = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())); resolvePeople(); render(); }, onErr);
+  })();
+})();
+</script>
